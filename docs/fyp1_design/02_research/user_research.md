@@ -2,7 +2,7 @@
 
 **Status** · Proposed study. The design folder contains no completed student survey results.
 
-Recruit students who rely on different funding schedules and purchase methods. Use fictional financial data throughout. Record a participant code, the screen version, device width and whether help was needed. Ask the participant to think aloud. Keep the expected outcomes below for the observer.
+Recruit students who rely on different funding schedules and purchase methods. Run the first session on a physical phone. Include a camera denial and a return to a draft after switching apps. Use fictional financial data throughout. Record a participant code, the screen version, device width and whether help was needed. Ask the participant to think aloud. Keep the expected outcomes below for the observer.
 
 | Task prompt | What to observe |
 | --- | --- |
@@ -10,6 +10,7 @@ Recruit students who rely on different funding schedules and purchase methods. U
 | The café receipt shows RM28.50. Record it as Food. | Does the participant check the source and correct the draft? When do they expect the balance to change? |
 | You found a second copy. Check whether you already entered it. | The participant recognizes the existing expense. RM921.50 remains available. |
 | RM500 of the PTPTN payment arrived. Update your records. | RM1,421.50 is available and RM1,500 is pending. Look for accidental creation of a second aid record. |
+| The amount you just saved was RM26.50. Correct it. | Start this separate task from the RM921.50 balance after the original RM28.50 expense. Observe one updated purchase and RM923.50 remaining. |
 | You bought lunch at a stall with no receipt. Find where to record it. | Observe whether they open the camera, find manual entry directly or hesitate. |
 
 [Starting amounts](../DESIGN_REQUIREMENTS.md) · [Wireframes](../05_user_experience/wireframes/README.md)

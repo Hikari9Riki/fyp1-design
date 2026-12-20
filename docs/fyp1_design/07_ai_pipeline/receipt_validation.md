@@ -17,6 +17,6 @@ A misread total, missing field or disagreeing subtotal produces a field-level wa
 | Same invoice number from different merchants | Check other evidence independently |
 | Same request ID with the same reviewed purchase | Return the original success |
 
-Use the [transaction fingerprint algorithm](../TECHNICAL_DEVELOPMENT_PLAN.md#6-feature-3--duplicate-detection) after corrections. A matching fingerprint is a review candidate. A proposed exception for two genuine purchases requires distinguishing evidence and a review reason. Keep the base fingerprint searchable. Run the final lookup and insert in one SQLite transaction.
+Use the [transaction fingerprint algorithm](../TECHNICAL_DEVELOPMENT_PLAN.md#6-feature-3--duplicate-detection) after corrections. A matching fingerprint is a review candidate. Allow a separate purchase only with a verified distinct reference or time and a recorded reason. Compare against every candidate, excluding the edited record itself. Reusing the same evidence cannot create another purchase. Keep the base fingerprint searchable. Run the final lookup and insert in one SQLite transaction.
 
 [Review screens](../05_user_experience/wireframes/README.md) · [Regression cases](../08_testing/test_cases.md)

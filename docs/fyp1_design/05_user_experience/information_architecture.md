@@ -10,11 +10,12 @@ Use four destinations and a central **Add** action. The action opens a choice of
 | Budget | Semester budget | Term setup, categories, weekly breakdown, rollover preview |
 | Funding | Funding | Expected payments, received aid and partial receipt form |
 
-Place the five controls along the bottom on narrow screens. Use a persistent navigation column with a prominent Add expense button on wide screens. Show the current destination in words and with a selection mark.
+Place the five controls along the bottom on phones. Use a persistent navigation column with a prominent Add expense button on wide screens. Show the current destination in words and with a selection mark.
 
 ## Entry and return paths
 
 - First launch opens Home with **Set up semester**. A saved term opens on the current week. Before the start date, show the start date. After the end date, show the term summary.
 - Opening Food from Budget takes the student to Expenses with the term, category and week in the URL. Back restores the chart position.
+- A saved expense opens in detail view. Edit is available within an open term. Return to the same filtered list after saving.
 - A saved draft opens in Review. Closing Review preserves it for later. Discard asks for confirmation.
 - After a successful save, offer **View expense** and refresh the originating view. Keep the current semester in the page heading throughout.

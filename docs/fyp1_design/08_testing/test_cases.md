@@ -21,7 +21,19 @@ Case IDs match [technical plan §12.1](../TECHNICAL_DEVELOPMENT_PLAN.md#121-func
 | F15 | Spend RM1,000 on Food | Show RM50 cash shortfall and RM500 over the Food plan |
 | F16 | Close a term with RM100 left, then retry | One successor with RM100 opening funds |
 | F17 | Restart after saving a draft and a separate expense | Draft, expense, funding and category data persist |
-| F18 | Start with networking disabled after installation | Load assets, scan locally, confirm, add funding and inspect budget |
+| F18 | Disconnect Internet access after installation, then test loss of any local host separately | Complete offline tasks under the chosen deployment. Record any dependency on a local host, and verify that interrupted saves recover without a duplicate. |
+
+### Phone, holiday and correction cases
+
+Use the term starting 5 Oct 2026 and ending 10 Jan 2027. Run each case independently.
+
+| ID | Input or action | Expected observation |
+| --- | --- | --- |
+| F19 | Add a RM7.50 expense on 16 Nov during the break, then inspect 23 Nov | Week 7 contains the expense once, 23 Nov starts week 8, and the end date stays 10 Jan. |
+| F20 | Save RM28.50 against RM950, change it to RM26.50 and retry | RM921.50 becomes RM923.50. One expense and its original evidence remain. |
+| F21 | Move a RM10 Food expense from 28 Oct to Transport on 16 Nov, then try a stale edit and a closed-term edit | Week 4 Food drops RM10. Week 7 Transport gains RM10. Total spending is unchanged. Both invalid edits leave the record intact. |
+| F22 | Compare two RM7.50 meals at the same merchant and date. Attempt a copy, a genuine later meal and an edit matching another purchase | An identical upload reopens the first. A verified time or reference and reason allow the second. Both total RM15.00. Unresolved matches block save. |
+| F23 | On a physical phone, complete setup, camera or file capture, manual entry after camera refusal, draft recovery, save, duplicate comparison, edit, funding and budget review | No desktop interaction is required for routine tasks. Fields and actions stay reachable with the keyboard open. Record device, host and network conditions. |
 
 ### Failure and concurrency checks
 

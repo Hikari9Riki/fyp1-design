@@ -1,6 +1,8 @@
 # Local application architecture
 
-A laptop runs Flask on loopback and opens the UI in its browser. The mobile layout is a responsive view of this web app. Running on a separate phone would require a deployment decision. The current Android and hosted experiments are reference implementations.
+The student uses a phone as the primary device. All five tasks must be demonstrable there. The baseline Flask stack below runs on a laptop. A loopback-only Flask service is accessible on its own computer. Narrowing its browser window is useful for layout checks and cannot establish phone readiness.
+
+The deployment decision remains open. To run independently, the phone must host OCR, receipt files and the ledger locally. For a paired web app, the phone must reach a configured laptop service and recover safely if the connection drops. Record which device owns the data. Test Internet disconnection and laptop disconnection separately. [Device comparison](../02_research/student_device_and_motivation.md#what-works-on-which-device)
 
 | Boundary | Input | Output and responsibility |
 | --- | --- | --- |

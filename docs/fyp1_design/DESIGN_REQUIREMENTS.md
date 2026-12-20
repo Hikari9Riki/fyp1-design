@@ -1,6 +1,6 @@
 # FYP1 design requirements
 
-Design for an IIUM student managing irregular funding across a 14-week semester. The primary device is a laptop running the app locally in a browser. The same forms should remain usable in a narrow browser window.
+Design for an IIUM student using a phone between classes. Prioritize one-handed entry, readable totals, a camera or file picker, and recovery after switching apps. A larger screen can put evidence and form fields side by side.
 
 The progress report (`docs/current_progress/FYP 1.pdf`, p. 21) defines the five required features. The navigation, screen layout, labels and example data below are proposed starting points for wireframes. Visual references can guide the final typography, colours and layout.
 
@@ -11,7 +11,8 @@ The progress report (`docs/current_progress/FYP 1.pdf`, p. 21) defines the five 
 | Set up a term | Create semester → choose start date → allocate categories → add funding | Dashboard shows the correct week, available funds and expected aid |
 | Log a receipt | Scan → compare with original → correct details → choose category → save | One expense appears in history and changes both the category and weekly totals |
 | Record a stall purchase | Manual entry → enter stall, date, amount and category → save | A manual expense appears in the same history |
-| Check a duplicate | Review matching details → open the existing expense or return to the draft | The balance stays the same while the match is unresolved |
+| Check a duplicate | Compare details → open existing expense or verify a separate purchase | Ordinary save stays blocked. A confirmed distinct reference or time and a reason allow a separate purchase. |
+| Correct a saved expense | Expenses → open purchase → Edit → review changes → Save changes | One updated purchase recalculates the affected weeks, categories and balance. Closed terms are read-only. |
 | Receive PTPTN | Open pending entry → enter amount and date received → confirm | Available funds increase by the amount received. Any outstanding amount stays pending. |
 | Review the term | Select a week or category → inspect its expenses → return to budget | The selected period and category stay visible |
 
@@ -21,7 +22,7 @@ Use **Dashboard**, **Expenses**, **Funding** and **Semester budget** as the main
 
 | Screen | What the student needs to see and do | States to sketch |
 | --- | --- | --- |
-| Semester setup | Enter a name and start date. Show the calculated end date, 14 weeks, opening rollover and editable category allocations. | First launch, overlapping dates, no categories, plan above received funds |
+| Semester setup | Enter a name and start date. Show the calculated end date, 14 continuous weeks including holidays, opening rollover and editable category allocations. | First launch, overlapping dates, no categories, plan above received funds |
 | Dashboard | Show semester, week number, available funds, pending aid, planned and actual spending, recent expenses and quick actions. Explain the available amount on demand. | Empty term, active term, negative funds, draft awaiting review |
 | Scan receipt | Choose JPG, PNG or PDF. Show the selected file and local processing progress. Offer a camera action when available. | Processing, unsupported file, unreadable page, blurred image, retry or enter manually |
 | Receipt review | Compare the source image with editable fields. Correct merchant, date, items, adjustments and total. Choose a category. Save, resume later or discard. | Clean scan, missing total, conflicting subtotal, incomplete items, duplicate |
@@ -32,12 +33,12 @@ Use **Dashboard**, **Expenses**, **Funding** and **Semester budget** as the main
 
 ## Receipt review interaction
 
-1. On a laptop, keep the original image beside the form. On narrower screens, provide a preview toggle that preserves edits and scroll position. Support zoom and page selection for PDFs.
+1. On a phone, keep **View original** beside the amount. Preserve edits, zoom, page and scroll position while comparing the source. On wide screens keep the receipt beside the form.
 2. Put merchant, date, category and total first. Show item details below. Let the student add, edit or remove rows. Keep raw OCR text available under details.
 3. Show a specific message next to each questionable field. For a missing total, use “Enter the total printed on the receipt.” Keep the field empty until entered.
 4. Recalculate after edits. For an item mismatch, show both values and their difference. If item detail is incomplete, offer a total-only entry with an explicit confirmation of the printed total.
 5. **Save expense** submits the reviewed values. Until confirmation succeeds, the draft contributes RM0.00 to spending. Preserve edits when a save fails.
-6. On a match, show the existing and proposed merchant, date, total and available references side by side. An identical file opens its existing record. A possible repeat purchase requires review before a separate save. See [technical plan, §6](TECHNICAL_DEVELOPMENT_PLAN.md) for the proposed resolution rules.
+6. An identical file opens its existing expense or draft. For a possible match, stack both purchase summaries and highlight the differences. **Save as separate purchase** requires a verified distinct reference or time and a reason. An unresolved match stays out of spending.
 
 ## Example data for a connected prototype
 

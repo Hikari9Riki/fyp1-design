@@ -8,12 +8,17 @@ Use the [screen requirements and sample amounts](../DESIGN_REQUIREMENTS.md) for 
 | Setup | `POST /semesters` | Confirm dates and continue to categories | Identify a conflicting semester and preserve the name |
 | Scan | `POST /receipts/scan` | Open the returned draft | Retry or switch to manual entry |
 | Review | `GET /receipts/<id>/review` | Edit and confirm | Restore draft, show source page and focus missing fields |
-| Duplicate | Confirmation response | Open matching expense | Return to the reviewed form with values intact |
+| Duplicate | Confirmation or edit response | View existing record or verify a distinct purchase | Return to the form with values intact |
 | Manual | `POST /expenses/manual` | Save a dated and categorized expense | Keep typed values and explain invalid fields |
 | Expenses | `GET /expenses` | Open saved record or resume a draft | Clear filters when no matching purchases appear |
+| Edit expense | `POST /expenses/<id>/edit` | Review the difference and update the same purchase | Preserve unsaved edits after a stale revision or possible match |
 | Funding | `GET /funding` | Add aid or record a payment | Explain an invalid date or amount before resubmission |
 | Budget | `GET /dashboard?semester_id=<id>` | Browse weekly detail or edit allocations | Display zero-spend rows and an explicit shortfall |
 | Close term | `POST /semesters/<id>/close` | Preview and confirm rollover | Reopen the existing summary on a repeated request |
+
+## Phone-first behaviour
+
+Launch the camera, file picker or manual form directly from the phone. Preserve the draft on interruption. Avoid forcing a file transfer or a desktop-only action. Use a date range beside each budget week, including breaks. Show categories and their actual and planned RM values in a tappable list.
 
 ## Responsive review
 

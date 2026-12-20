@@ -26,7 +26,14 @@ flowchart TD
   K -->|Yes| O[Commit once and refresh totals]
 ```
 
-A genuine second purchase with matching details needs independent evidence and a recorded reason under the proposed exception policy. A repeat of the same file always opens the existing record.
+A genuine second purchase with matching details needs independent evidence and a recorded reason under the approved exception policy. A repeat of the same file always opens the existing record.
+
+## Edit a saved expense
+
+1. Open Expenses and select a purchase. Offer **Edit expense** for an open term. Explain why a closed term is read-only.
+2. Change merchant, date, reference, amount, category or item details. Keep the original receipt available. Recalculate the review checks. Cancel leaves the saved version intact.
+3. Review only the changed fields and balance impact. Check duplicate candidates again, excluding the current ID. If another purchase matches, apply the same evidence rule as for a new expense.
+4. Choose **Save changes**. Refresh the existing detail and affected summaries. On conflict keep the attempted edits visible and offer to reload the latest saved version.
 
 ## Receive aid
 

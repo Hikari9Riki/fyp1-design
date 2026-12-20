@@ -1,6 +1,6 @@
 # PocketLedger AI · FYP1 design folder
 
-Design a local web app that helps a Malaysian university student answer two questions. How much money has actually arrived, and how does this week's spending compare with the 14-week plan?
+Design a mobile-first app that helps a Malaysian university student answer two questions. How much money has actually arrived, and how does this week's spending compare with the 14-week plan?
 
 | Start here | What it contains |
 | --- | --- |
@@ -9,6 +9,10 @@ Design a local web app that helps a Malaysian university student answer two ques
 | [Research notes](02_research/README.md) | Findings from the report and receipt tests, links to the evidence and questions for student testing |
 | [Technical development plan](TECHNICAL_DEVELOPMENT_PLAN.md) | Architecture, scanner, data model, calculations, routes, team responsibilities and acceptance tests |
 | FYP1 progress report (`docs/current_progress/FYP 1.pdf`) | Scope in §§1.4–1.5, requirements in §3.3, system diagrams in §§3.4–3.5 and planned screens in §3.6 |
+
+## Confirmed design decisions · 20 December 2026
+
+The phone is the primary device. Budget weeks run continuously through holidays. Students can verify genuine repeat purchases and edit saved expenses during an open semester. See the [phone flows](05_user_experience/wireframes/README.md) and [acceptance cases F19–F23](08_testing/test_cases.md).
 
 ## Current version
 

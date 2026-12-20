@@ -2,6 +2,10 @@
 
 Prepared 19 December 2026 for FYP1 implementation and FYP2 continuity.
 
+## Current platform decision
+
+Design for a physical phone first, with a secondary wide layout. The Flask implementation below is the technical baseline from the report. The mobile runtime and data location need a separate decision. Demonstrate every core task on the phone and record whether a laptop is required. [Deployment options](06_system_architecture/system_architecture.md)
+
 ## 1. Project direction
 
 PocketLedger AI is a privacy-first financial management application for Malaysian university students, initially targeting IIUM. Students may receive PTPTN, scholarships, zakat, family allowances and wages irregularly during a 14-week semester. The system combines receipt digitization with a verified expense ledger so that students can understand their available funds, expected aid, and spending against their semester plan.
@@ -35,7 +39,7 @@ The directory contains several OCR experiments and two Android prototypes. The m
 | Deduplication | `compute_dedup_keys()`, `ingest()`: uppercase invoice ID and SHA-256 of merchant/date/total | Add original-file SHA-256, scope invoice IDs by merchant, recalculate fingerprints from confirmed values, enforce uniqueness atomically |
 | Funding aid | No implementation identified in the local RapidOCR application | Build funding service, DB records, status changes and UI |
 | Semester budget | No implementation identified in the local RapidOCR application | Build semester/category setup, weekly aggregation, dashboard and rollover |
-| Android prototypes | `module1/` and `p2_rapidocr_android/`: Capacitor, JavaScript receipt parser and bundled ML Kit | Potential future clients after the web MVP and its contracts are stable |
+| Android prototypes | `module1/` and `p2_rapidocr_android/`: Capacitor, JavaScript receipt parser and bundled ML Kit | Candidates for the phone experience. Check compatibility with the required RapidOCR pipeline. |
 | Hosted experiment | `p2_rapidocr_host_test/`: Docker and reduced-memory CPU OCR settings | Reuse useful performance tuning after benchmarking locally |
 
 The current Flask upload routes call `ingest()` automatically. It saves qualifying results in the staging table and rejects lower-confidence results. The report requires a review-before-save workflow. We will change the integrated application so every scan first becomes a draft, with a separate confirmation endpoint. A draft has no impact on actual spending.
@@ -317,6 +321,10 @@ A manual entry form serves purchases such as campus food stalls that accept QR p
 
 If OCR fails, keep the document available for manual correction, offer retry and display the extraction error. If the browser closes during review, allow reopening a saved draft. A repeated confirm request for the same already-confirmed receipt returns the existing transaction result. Store corrected values separately from raw OCR evidence.
 
+### 5.2 Edit a confirmed purchase
+
+Allow corrections within an open term. Display the old and new values and the predicted change in recorded balance. Verify date, category, line amounts and duplicate candidates, excluding this transaction. Require the current revision. Update the same transaction and reviewed receipt together, retaining the original image and raw OCR. Invalidate the old and new weekly and category summaries. Handle repeated requests once. See [persistence details](06_system_architecture/database_design.md).
+
 ## 6. Feature 3 — Duplicate detection
 
 The existing transaction fingerprint is a good baseline. We will extend it because the report explicitly requires both file and transaction hashes.
@@ -422,6 +430,7 @@ CREATE TABLE receipt_document (
 
 CREATE TABLE expense_transaction (
     transaction_id INTEGER PRIMARY KEY,
+    revision INTEGER NOT NULL DEFAULT 1 CHECK(revision >= 1),
     semester_id INTEGER NOT NULL REFERENCES semester(semester_id),
     category_id INTEGER NOT NULL,
     receipt_id INTEGER UNIQUE REFERENCES receipt_document(receipt_id),
@@ -487,7 +496,7 @@ Expected aid can be shown as an upcoming funding timeline. The available balance
 
 ### 9.1 Semester setup and rules
 
-One semester covers 14 consecutive weeks (98 calendar days), starting on the student's selected date. Its inclusive end date is start date plus 97 days. Use Malaysian local calendar dates for transaction and funding records. Store audit timestamps in UTC or another explicit consistent timezone.
+One semester covers 14 consecutive weeks (98 calendar days), starting on the student's selected date. Its inclusive end date is start date plus 97 days. Weekends, holidays and breaks count normally. Display each budget week with dates, independently of teaching weeks. Use Malaysian local calendar dates for transaction and funding records. Store audit timestamps in UTC or another explicit consistent timezone.
 
 The setup screen creates category allocations for student expenses such as food, transportation, academic materials, accommodation, mobile data and other spending. Students may edit category names and planned amounts. Use full-semester category allocations as the base plan and derive a simple equal weekly allocation for FYP1.
 
@@ -555,6 +564,7 @@ Begin with Flask/Jinja and plain JavaScript for consistency with the existing pr
 | GET `/` or `/dashboard` | Current semester summary, received/pending aid, category and weekly actuals |
 | GET/POST `/semesters` | List or create a semester |
 | GET/POST `/semesters/<id>/categories` | View and save category allocations |
+| POST `/expenses/<id>/edit` | Save a reviewed correction with a revision check during an open term |
 | POST `/semesters/<id>/close` | Validate and apply rollover to a new semester |
 | GET `/receipts/new` | Scan or upload UI |
 | POST `/receipts/scan` | Validate file, find matching file hash, extract and persist draft |
@@ -631,7 +641,12 @@ The existing receipt set contains 20 input photos and 20 result/reference images
 | F15 | Spend above category/funds | Actual value and negative remaining amount shown accurately. |
 | F16 | Close semester with positive remaining funds | Rollover transferred once, source history retained. |
 | F17 | Restart Flask and browser | Confirmed expenses, drafts, funding and budgets persist. |
-| F18 | Disconnect networking after setup | Receipt extraction and all five FYP1 features operate locally. |
+| F18 | Disconnect the Internet and test loss of a paired host separately | Verify offline behaviour and document any host dependency. |
+| F19 | Log a purchase during a holiday | It counts in the dated budget week. |
+| F20 | Correct an expense and retry | One transaction with the corrected value and balance. |
+| F21 | Change week and category | Only the intended summaries change. Conflicting or closed edits are rejected. |
+| F22 | Check repeats during creation and editing | Exact copies are blocked. Verified distinct purchases are counted once each. |
+| F23 | Complete all five journeys on a physical phone | Capture, manual input, review, comparison and term and aid updates work with touch. |
 
 Add tests for transaction rollback after a failed insert, invalid receipt links, cross-semester category IDs, malformed monetary text, malformed dates, same invoice from different merchants and backup/restore.
 
@@ -649,7 +664,7 @@ Record OCR accuracy before and after user correction as separate measurements.
 | End-to-end completion | Percentage of test receipts whose final confirmed ledger totals match original evidence |
 | Duplicate performance | True duplicate detection rate and false duplicate warnings on independently verified purchases |
 | Latency | p50/p95 for preprocessing, OCR, parsing and review-ready response, cold and warm |
-| Resource usage | Peak RSS and CPU configuration on the target laptop |
+| Resource usage | Record CPU, memory and scan latency by device. Report phone and host costs separately when paired. |
 
 For FYP1, prioritize total/date correctness after review, reliable duplicate prevention and exact database arithmetic. Propose a warm scan median below 10 seconds on the documented target laptop, and record actual results without treating the target as an achieved number. The historical 6.21-second median is a baseline for the existing v2 fresh-worker test, not an integrated result. Measure at least one image/PDF case while offline and verify no missing model assets or remotely hosted UI assets.
 
@@ -682,13 +697,13 @@ After FYP1 has a dependable expense ledger and semester data, implement the five
 
 Suggested dependency order: commitments and reserves, automated import/category classification, forecasting, then weekly alerts. Evolve the database with versioned migrations. Keep confirmed expense and funding records as the basis for financial reports.
 
-A future Android deployment can reuse the existing ML Kit/Capacitor work by implementing the same structured receipt and accounting contracts with equivalent native local storage. Validate platform-specific OCR differences against the same ground truth. The research path from the earlier training document may also evaluate lightweight receipt-specific OCR or document understanding models using labelled Malaysian receipts. Compare field accuracy, CPU latency, model size and resource use against RapidOCR before integration.
+The Android prototypes provide an existing camera and file-picker flow to evaluate. Their ML Kit results cannot establish RapidOCR performance. Verify the chosen phone architecture against the same ground truth and record device-specific accuracy and memory use.
 
 ## 14. Definition of FYP1 completion
 
-A complete FYP1 build runs locally on a student's laptop after dependency/model setup, supports JPG/PNG and PDF receipts plus manual entry, presents editable OCR suggestions, prevents verified duplicate expenses, maintains pending and received aid, and recalculates the 14-week semester budget using confirmed records. Data persists across restart, and the system passes the test cases in Section 12 with actual recorded results.
+A complete FYP1 demonstration runs all five student tasks on a physical phone, including receipt capture and manual entry, review and saved-expense correction, duplicate checks, funding status and the 14-week budget through holidays. Verify persistence across restart and document the device, connectivity requirements and results from Section 12.
 
-The development deliverable includes the functional Flask prototype, reproducible installation instructions, database schema and migration, anonymized test evidence, benchmark results and screenshots matching the report.
+The development deliverable includes a working phone experience, documented deployment steps, database migration, anonymized test evidence, benchmarks and screenshots. Reconcile the selected runtime with the Flask architecture in the FYP report.
 
 ## 15. Local source index
 

@@ -16,6 +16,7 @@ The report ERD (`docs/current_progress/FYP 1.pdf`, p. 27) defines five core enti
 - Add a unique funding operation ID for new payments and a link from a partial payment to the original expected aid. The initial SQL in the plan lacks these fields. In a single write transaction, check the operation ID, read the outstanding amount, create the received portion and reduce the pending amount. A full receipt can transition the pending row directly.
 - For a repeated request ID, compare the submitted fields with the stored result. Return the saved result for an exact retry. Conflicting reuse requires a new review.
 - Store a draft revision if edits can be resumed in multiple tabs. Return a conflict on stale writes. Avoid overwriting a confirmed document with an earlier draft.
+- For expense edits, keep the original transaction ID and document link. Include a revision number, guard the update by ID and expected revision, and reject closed terms. Keep the original file hash and raw OCR intact. Update reviewed data and keys atomically. Record each edit request ID, payload identity and result for retries. The original creation request ID remains attached to the expense.
 - Back up the database and associated originals together. Test restoration against a temporary directory. Keep the old staging database separate and require review before counting any imported scan.
 
 Use aggregate queries per table before combining semester totals. Two expenses joined directly with three funding rows would produce six rows and inflate sums.

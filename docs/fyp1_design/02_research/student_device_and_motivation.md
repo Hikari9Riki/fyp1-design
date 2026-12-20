@@ -10,12 +10,12 @@ The first prototype should answer three questions quickly. **What balance have I
 
 | Decision for the team | Recommended FYP1 default | What changes if the answer differs |
 | --- | --- | --- |
-| Must the demonstration run independently on a physical phone? | Demonstrate the local Flask app on a laptop. Design the same tasks for narrow windows. | A phone that works away from the laptop needs its own runtime and storage. Decide this before committing to a camera-first flow. |
-| Does “14 weeks” mean 14 budget weeks or 14 IIUM teaching weeks? | Keep 14 consecutive budget weeks with visible start and end dates. Include spending through any break inside the window. | Exact teaching-week alignment requires a calendar mapping, a break-spending rule and a different date constraint. |
-| What happens when two genuine purchases have identical merchant, date and total? | Block identical files and repeated saves. For a possible match, show both records and require explicit evidence before a second entry. | Confirm with the supervisor whether the MVP permits a reviewed exception. Under strict blocking, show the matched expense and offer correction or cancellation. |
-| Can students correct a saved expense? | Propose **Edit expense** during an open term. Recheck duplicates and show the balance change before confirmation. | This extends the report's pre-save review. If deferred, demonstrate only pre-save correction and document the limitation. |
+| Must the demonstration run independently on a physical phone? | Phone-first use is confirmed. Test all five tasks on a real handset. | The runtime remains open. A standalone phone needs local OCR and storage. A paired phone needs a reachable host. |
+| Does “14 weeks” mean 14 budget weeks or 14 IIUM teaching weeks? | Confirmed · 14 consecutive budget weeks with dates, including holidays and breaks. | The teaching calendar is contextual. The plan starts on the selected date. |
+| What happens when two purchases have matching details? | Confirmed · Block identical files and retries. Allow a verified distinct purchase with a different time or reference and a reason. | Keep unresolved matches out of the totals. |
+| Can students correct a saved expense? | Confirmed · Edit in an open semester, check for duplicates again and show the balance change. | Update the existing record once. Closed terms are read-only. |
 
-The first two decisions affect architecture and the meaning of every budget figure. The other two affect data integrity and the scope of the ledger. Typography, icon choices and colour preferences can be tested with the existing draft palette.
+The product owner confirmed the phone priority, holiday treatment, verified repeat purchases and saved-expense corrections. The remaining architecture choice is whether the phone must run independently. Typography, icons and colours can be tested with the draft palette.
 
 ## What the current design misses
 
@@ -24,7 +24,7 @@ The [current sketches](../05_user_experience/wireframes/README.md) already show 
 | Priority | Gap in the current flow | Next design change | How to tell it works |
 | --- | --- | --- | --- |
 | First | “Available now” may imply a verified bank balance or daily allowance. Purchases can be missing. | Show **Recorded balance**, a link to the calculation, the latest recorded purchase date and pending aid separately. | A student identifies RM950 and can explain why it may differ from their bank or wallet. |
-| First | A camera action assumes the receipt is on the same device as the app. | Start a test with a photo on a student's phone and the app on a laptop. Always offer manual entry. | The student can complete the purchase using an available input method. Measure transfer time separately. |
+| First | Camera permission may be denied. | Begin on the phone with a receipt image in its gallery and offer a direct manual option. | A student can finish without transferring the photo to another device. |
 | First | There is no first-run sketch for a student who has money already or is waiting for aid. | Let them confirm the term window, enter an opening amount once, choose editable categories and begin logging. | A student can start with RM0, a pending payment or pre-existing cash without duplicating funds. |
 | First | The confirmation design ends at a successful save. | Prototype a wrong amount spotted immediately afterwards and a genuine repeat meal. | A mistake can be resolved or clearly explained without silently changing totals. |
 | Next | The dashboard mixes a week heading with semester-wide amounts. | Label each block **This week** or **Whole plan**. Show the selected dates beside weekly values. | A student finds this week's Food spending without quoting the term total. |
@@ -63,11 +63,11 @@ If the team needs exact teaching-week reporting, keep elapsed spending dates and
 
 ### What works on which device
 
-The proposed integrated app binds to the laptop's loopback address. Opening localhost on a phone addresses the phone itself. The earlier scanner in `project_versions/p2_rapidocr 2/app.py` listens on all interfaces, which is a different configuration from the proposed local-only build. A live camera also requires a supported browser, permission and a secure context. Ordinary HTTP on a laptop's LAN address can fail that check. [Flask quickstart](https://flask.palletsprojects.com/en/stable/quickstart/#externally-visible-server) · [MDN camera access](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) · [File capture behaviour](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/capture)
+The original Flask reference design binds to the laptop's loopback address. Opening localhost on a phone addresses the phone itself. The earlier scanner in `project_versions/p2_rapidocr 2/app.py` listens on all interfaces, which is a different configuration from the proposed local-only build. A live camera also requires a supported browser, permission and a secure context. Ordinary HTTP on a laptop's LAN address can fail that check. [Flask quickstart](https://flask.palletsprojects.com/en/stable/quickstart/#externally-visible-server) · [MDN camera access](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) · [File capture behaviour](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/capture)
 
 | Option | Student experience | Decision |
 | --- | --- | --- |
-| Laptop-local Flask | Upload a file already on the laptop, transfer a photo, use a supported webcam or enter the purchase manually. | Recommended for the report-aligned MVP. Include the transfer step in the demonstration. |
+| Laptop-local Flask | Process files locally on the laptop and benchmark RapidOCR. | Reference implementation for the report. A phone demonstration needs a mobile runtime or a paired host. |
 | Phone browser connected to laptop | A physical phone can capture on supported setups while the laptop runs the service. | Separate deployment option requiring deliberate pairing, access control, secure transport and a reachable host. The laptop remains necessary. |
 | Standalone Android | Capture and retain the ledger on the phone while away from the laptop. | Reassess the existing Capacitor/ML Kit prototype and the report's RapidOCR requirement. Validate OCR parity and local persistence before promising this experience. |
 
@@ -168,8 +168,8 @@ Use **Needs a value** for a required missing field, **Check this amount** for co
 ### Three implementation details that change trust
 
 1. **Draft versus saved.** Both existing Flask upload paths can call staging ingestion. The integrated version should create a draft, show its status and wait for confirmation. Test a browser refresh, a second tab and a retry after an interrupted save.
-2. **A genuine repeat meal.** Imagine two RM7.50 meals at the same stall on one date with no receipt number. The current fingerprint sees the same details. Show the matched record and retain the proposed entry. Test a reviewed exception with a confirmed purchase time or reference, plus a reason. If evidence is unavailable, keep it unresolved under the strict rule and count this as a usability failure to discuss.
-3. **Fixing a mistake after saving.** If approved, edit the original transaction in an open term. Preview the old and new totals, recompute its duplicate identity while excluding itself, keep the original scan evidence and commit once. In the RM950 example, a RM28.50 purchase gives RM921.50. Correcting that same purchase to RM26.50 gives RM923.50. Test that the list still contains one purchase.
+2. **A genuine repeat meal.** Imagine two RM7.50 meals at the same stall on one date with no receipt number. The current fingerprint sees the same details. Show the matched record and retain the proposed entry. Use the approved exception with a confirmed purchase time or reference, plus a reason. If evidence is unavailable, keep it unresolved under the strict rule and count this as a usability failure to discuss.
+3. **Fixing a mistake after saving.** Edit the original transaction in an open term. Preview the old and new totals, recompute its duplicate identity while excluding itself, keep the original scan evidence and commit once. In the RM950 example, a RM28.50 purchase gives RM921.50. Correcting that same purchase to RM26.50 gives RM923.50. Test that the list still contains one purchase.
 
 ## How to test the recommendations
 
@@ -179,7 +179,7 @@ Recruit 6–8 IIUM students for a small formative round, seeking varied funding 
 
 1. Ask where the student most recently received proof of payment, when they recorded the expense and what device was nearby. Let them describe a real routine without sharing private records.
 2. Compare the [v1 sketch](../05_user_experience/wireframes/README.md) with the proposed Home. Alternate ordering across participants and use comparable but different amounts. Ask “What does each figure mean?” and “What would change if the PTPTN payment arrives?” Avoid asking how much is safe to spend.
-3. Start with a fictional receipt **on a phone**. Observe transfer to the laptop, camera denial and the choice of manual entry. Record transfer time, OCR time and correction time separately.
+3. Start with a fictional receipt on a physical phone. Test capture, gallery import, denied camera access, app switching and manual fallback. Record OCR and correction time separately. Record whether the phone requires a connected host.
 4. Ask for a RM7.50 manual lunch, then a second genuine meal at the same price. Follow with an accidental duplicate. Check both false blocks and duplicate debits.
 5. Ask the participant to return after a simulated five-day absence, finish a draft, find one week's spending and enter a purchase dated during the break. Observe whether they know which week changed.
 6. Ask how the shortfall wording felt, what seemed misleading, what they would want hidden in public and which task they would realistically repeat.
@@ -200,4 +200,4 @@ These are proposed design targets. Student sessions and an integrated offline de
 
 ## Evidence and limits
 
-This is a targeted design review of the five-feature brief, current design folder, local scanner and archived results, Malaysian institutional evidence, experimental and observational studies, and platform guidance. It is a narrative synthesis. The local studies describe specific samples, international studies provide hypotheses, and platform guidance informs interaction design. None establishes what every IIUM student wants. The proposed Home, copy, exception rules and pilot targets need direct validation before adoption.
+This is a targeted design review of the five-feature brief, current design folder, local scanner and archived results, Malaysian institutional evidence, experimental and observational studies, and platform guidance. It is a narrative synthesis. The local studies describe specific samples, international studies provide hypotheses, and platform guidance informs interaction design. None establishes what every IIUM student wants. Test the proposed Home, copy, approved exception flow and pilot targets with students.

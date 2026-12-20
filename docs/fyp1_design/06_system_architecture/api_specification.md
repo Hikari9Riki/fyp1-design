@@ -9,6 +9,7 @@ These are integration targets. The current prototype routes (`project_versions/p
 | POST /receipts/scan | Multipart file | New draft ID, warnings, preview and editable fields, or an existing draft or saved expense |
 | POST /receipts/{id}/confirm | Request ID, revision, reviewed fields and optional line items | Saved transaction ID and selected semester |
 | POST /expenses/manual | Request ID and the same required purchase fields | Saved manual transaction ID |
+| POST /expenses/{id}/edit | Request ID, expected revision, corrected purchase and any match resolution | Same transaction ID, next revision and refreshed summaries |
 | POST /funding | Request ID, semester, source, amount, status and applicable dates | Funding record ID |
 | POST /funding/{id}/receive | Request ID, amount received and actual date | Received amount and outstanding remainder |
 | GET /dashboard?semester_id=1 | Selected term, optional week | Available funds, pending aid, plan and spending by week and category |
@@ -37,5 +38,7 @@ The backend derives entry source and duplicate keys. An exact retry returns the 
   "message": "A RM28.50 purchase at Campus Café is already recorded for 28 Oct 2026."
 }
 ```
+
+For either creation or correction, an exception must specify the matching record, a verified distinct purchase time or reference, and a reason. Recheck all candidates before commit. An unchanged file link on the edited record belongs to that record. The same file cannot support a second expense.
 
 Use 409 for a duplicate or stale revision, 422 for invalid fields, 413 for an oversized request and 503 when the OCR engine is unavailable. Include field errors by field name so the UI can restore focus. Give file previews a local document ID and page number. Keep filesystem paths internal.
