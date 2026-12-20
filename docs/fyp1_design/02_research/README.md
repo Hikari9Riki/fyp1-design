@@ -1,5 +1,7 @@
 # Research for FYP1 design decisions
 
+[Student routines, device choices and motivation](student_device_and_motivation.md) reviews the five-feature MVP, explains the 14-week calendar decision and proposes the next usability tests.
+
 ## Student needs and scope
 
 The report describes students who receive irregular payments and pay campus vendors by cash or QR. It compares MAE, myPTPTN, Money Manager, Spendee and Expensify across semester budgeting, OCR, payment entry and categorization. Its student survey results are still pending. The following design choices come from the project brief and the team's existing tests. Problem description and scope, pp. 11–14 (`docs/current_progress/FYP 1.pdf`, p. 11) · Comparison, pp. 16–18 (`docs/current_progress/FYP 1.pdf`, p. 16) · Survey status, p. 22 (`docs/current_progress/FYP 1.pdf`, p. 22)
