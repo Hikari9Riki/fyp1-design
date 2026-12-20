@@ -2,7 +2,7 @@
 
 ## Phase 1 · FYP1 system design
 
-PocketLedger AI helps Malaysian university students track irregular funding and spending across a 14-week semester. The primary experience is on a phone. The budget spans 14 consecutive weeks including holidays. Students can verify distinct repeat purchases and correct saved expenses during an open term. See the [runtime options](docs/fyp1_design/06_system_architecture/system_architecture.md).
+PocketLedger AI helps Malaysian university students track irregular funding and spending across a 14-week semester. FYP1 demonstrates all five features in a local Flask web prototype. The final product is a standalone Flutter mobile app with on-device OCR and storage. Both stages use a mobile-first design. The budget spans 14 consecutive weeks including holidays. Students can verify distinct repeat purchases and correct saved expenses during an open term. See the [two-stage architecture](docs/fyp1_design/06_system_architecture/system_architecture.md).
 
 [Open the design index](docs/fyp1_design/README.md) · [View the five-feature brief](docs/fyp1_design/5%20features%20for%20fyp1.jpg)
 

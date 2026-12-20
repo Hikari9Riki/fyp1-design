@@ -1,6 +1,8 @@
 # FYP1 design requirements
 
-Design for an IIUM student using a phone between classes. Prioritize one-handed entry, readable totals, a camera or file picker, and recovery after switching apps. A larger screen can put evidence and form fields side by side.
+The final product serves an IIUM student using a phone between classes. Prototype the same journeys in a responsive Flask website for FYP1. Demonstrate them in a laptop browser at narrow and wide widths. Validate the standalone Flutter experience separately on a phone.
+
+Design mobile screens first. Prioritize one-handed entry, readable totals, a camera or file picker, and recovery after switching apps. A larger screen can put evidence and form fields side by side.
 
 The progress report (`docs/current_progress/FYP 1.pdf`, p. 21) defines the five required features. The navigation, screen layout, labels and example data below are proposed starting points for wireframes. Visual references can guide the final typography, colours and layout.
 

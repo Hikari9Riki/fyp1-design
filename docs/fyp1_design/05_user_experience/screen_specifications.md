@@ -16,9 +16,13 @@ Use the [screen requirements and sample amounts](../DESIGN_REQUIREMENTS.md) for 
 | Budget | `GET /dashboard?semester_id=<id>` | Browse weekly detail or edit allocations | Display zero-spend rows and an explicit shortfall |
 | Close term | `POST /semesters/<id>/close` | Preview and confirm rollover | Reopen the existing summary on a repeated request |
 
-## Phone-first behaviour
+## FYP1 browser demonstration
 
-Launch the camera, file picker or manual form directly from the phone. Preserve the draft on interruption. Avoid forcing a file transfer or a desktop-only action. Use a date range beside each budget week, including breaks. Show categories and their actual and planned RM values in a tappable list.
+Show the compact interface in a local browser, then widen it during receipt review. A student can complete all five journeys using local test files and the manual form. Keep a camera option only where the browser supports it.
+
+## Final Flutter behaviour
+
+Launch the camera, file picker or manual form directly from the phone. Preserve the draft on interruption. Use local services on the device. Show budget weeks with dates, including breaks, and list each category with actual and planned RM values.
 
 ## Responsive review
 

@@ -1,6 +1,6 @@
 # First wireframes · Week 4
 
-These text sketches show reading order and actions for a narrow browser. The day is 28 Oct 2026. Follow the amounts from left to right and then down the page. [Example data](../../DESIGN_REQUIREMENTS.md)
+Use these sketches for the FYP1 Flask demo at a narrow browser width and as the starting point for the final Flutter screens. Test real camera and app-switching behaviour on the phone during the Flutter phase. The day is 28 Oct 2026. Follow the amounts from left to right and then down the page. [Example data](../../DESIGN_REQUIREMENTS.md)
 
 ## Phone setup and weekly dates
 

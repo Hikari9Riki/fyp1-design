@@ -10,12 +10,12 @@ The first prototype should answer three questions quickly. **What balance have I
 
 | Decision for the team | Recommended FYP1 default | What changes if the answer differs |
 | --- | --- | --- |
-| Must the demonstration run independently on a physical phone? | Phone-first use is confirmed. Test all five tasks on a real handset. | The runtime remains open. A standalone phone needs local OCR and storage. A paired phone needs a reachable host. |
+| Which platform serves each stage? | Confirmed · Demonstrate the five features with a local Flask web prototype for FYP1. Build the final standalone app in Flutter. | Test the web prototype on a laptop and the independent mobile app on a physical phone. |
 | Does “14 weeks” mean 14 budget weeks or 14 IIUM teaching weeks? | Confirmed · 14 consecutive budget weeks with dates, including holidays and breaks. | The teaching calendar is contextual. The plan starts on the selected date. |
 | What happens when two purchases have matching details? | Confirmed · Block identical files and retries. Allow a verified distinct purchase with a different time or reference and a reason. | Keep unresolved matches out of the totals. |
 | Can students correct a saved expense? | Confirmed · Edit in an open semester, check for duplicates again and show the balance change. | Update the existing record once. Closed terms are read-only. |
 
-The product owner confirmed the phone priority, holiday treatment, verified repeat purchases and saved-expense corrections. The remaining architecture choice is whether the phone must run independently. Typography, icons and colours can be tested with the draft palette.
+The team selected Flask for the FYP1 functional demonstration and Flutter for the standalone mobile product. Use the same business rules and mobile-first interaction design in both stages.
 
 ## What the current design misses
 
@@ -24,7 +24,7 @@ The [current sketches](../05_user_experience/wireframes/README.md) already show 
 | Priority | Gap in the current flow | Next design change | How to tell it works |
 | --- | --- | --- | --- |
 | First | “Available now” may imply a verified bank balance or daily allowance. Purchases can be missing. | Show **Recorded balance**, a link to the calculation, the latest recorded purchase date and pending aid separately. | A student identifies RM950 and can explain why it may differ from their bank or wallet. |
-| First | Camera permission may be denied. | Begin on the phone with a receipt image in its gallery and offer a direct manual option. | A student can finish without transferring the photo to another device. |
+| First | Camera permission may be denied. | Test file upload and manual entry in Flask. Repeat with the gallery and manual entry in Flutter. | The student can finish a purchase without camera permission. |
 | First | There is no first-run sketch for a student who has money already or is waiting for aid. | Let them confirm the term window, enter an opening amount once, choose editable categories and begin logging. | A student can start with RM0, a pending payment or pre-existing cash without duplicating funds. |
 | First | The confirmation design ends at a successful save. | Prototype a wrong amount spotted immediately afterwards and a genuine repeat meal. | A mistake can be resolved or clearly explained without silently changing totals. |
 | Next | The dashboard mixes a week heading with semester-wide amounts. | Label each block **This week** or **Whole plan**. Show the selected dates beside weekly values. | A student finds this week's Food spending without quoting the term total. |
@@ -67,9 +67,9 @@ The original Flask reference design binds to the laptop's loopback address. Open
 
 | Option | Student experience | Decision |
 | --- | --- | --- |
-| Laptop-local Flask | Process files locally on the laptop and benchmark RapidOCR. | Reference implementation for the report. A phone demonstration needs a mobile runtime or a paired host. |
-| Phone browser connected to laptop | A physical phone can capture on supported setups while the laptop runs the service. | Separate deployment option requiring deliberate pairing, access control, secure transport and a reachable host. The laptop remains necessary. |
-| Standalone Android | Capture and retain the ledger on the phone while away from the laptop. | Reassess the existing Capacitor/ML Kit prototype and the report's RapidOCR requirement. Validate OCR parity and local persistence before promising this experience. |
+| Laptop-local Flask | Upload local documents, review amounts, enter expenses and track funding and budgets. | Selected for FYP1. Measure the functional web prototype on the demo laptop. |
+| Phone browser connected to laptop | Requires a reachable laptop and handling interruptions between devices. | Considered during research. Both selected stages work independently on their respective device. |
+| Standalone Flutter | Capture, extract, review and save on the phone, including offline use. | Selected for the final product. Validate on-device OCR and persistence with the laptop off. |
 
 A narrow browser test answers a layout question. A disconnected phone test answers a deployment question. Record the results separately.
 
@@ -179,7 +179,7 @@ Recruit 6–8 IIUM students for a small formative round, seeking varied funding 
 
 1. Ask where the student most recently received proof of payment, when they recorded the expense and what device was nearby. Let them describe a real routine without sharing private records.
 2. Compare the [v1 sketch](../05_user_experience/wireframes/README.md) with the proposed Home. Alternate ordering across participants and use comparable but different amounts. Ask “What does each figure mean?” and “What would change if the PTPTN payment arrives?” Avoid asking how much is safe to spend.
-3. Start with a fictional receipt on a physical phone. Test capture, gallery import, denied camera access, app switching and manual fallback. Record OCR and correction time separately. Record whether the phone requires a connected host.
+3. In the FYP1 session, give the participant a receipt file on the demo laptop. Observe file selection, corrections and manual fallback. In the Flutter session, repeat on a physical phone with camera denial, gallery import and app switching. Time OCR and corrections separately.
 4. Ask for a RM7.50 manual lunch, then a second genuine meal at the same price. Follow with an accidental duplicate. Check both false blocks and duplicate debits.
 5. Ask the participant to return after a simulated five-day absence, finish a draft, find one week's spending and enter a purchase dated during the break. Observe whether they know which week changed.
 6. Ask how the shortfall wording felt, what seemed misleading, what they would want hidden in public and which task they would realistically repeat.

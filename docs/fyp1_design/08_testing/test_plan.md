@@ -7,10 +7,14 @@ Use a temporary application directory and a new SQLite database per run. Use fic
 | Calculation rules | Unit tests for date boundaries, sen arithmetic, partial funding and duplicate identity | Inputs, expected and actual values |
 | Routes and database | Flask test client, isolated files, two independent connections and injected failed writes | Responses, row counts and balances before and after retries |
 | OCR | Labelled examples, local CPU and disconnected network | [Extraction results](../07_ai_pipeline/evaluation_metrics.md) including missing fields and corrections |
-| UI | Run the main tasks on a physical phone first, then check narrow and wide layouts, keyboard navigation and enlarged text | Include interruption, camera denial and form recovery |
+| UI | Demonstrate the responsive Flask app in a laptop browser at narrow and wide widths. Test keyboard navigation, zoom and interrupted forms. | Record the browser and width for each result. |
 | Student testing | Follow the [session guide](../02_research/user_research.md) without giving participants the answers | Anonymous observations, denominators and retests |
 | Installation | Fresh process, local model setup, restart and restore on each target OS | Exact setup steps, versions, platform and remaining limitations |
 
 Re-run the existing parser tests after changing layout code. Use fresh output paths for benchmarks because the existing runner (`project_versions/p2_rapidocr 2/benchmark.py`) writes its results beside the source. Keep financial assertions independent of OCR variability by also testing fixed draft fixtures.
+
+## Final Flutter verification
+
+Repeat the financial cases with identical fixtures and substitute phone-local operations for Flask requests. Run F23 in airplane mode with the laptop off. Record the device, OS, model configuration and observed results separately from the FYP1 browser run.
 
 [Detailed cases](test_cases.md) · [Release checklist](acceptance_criteria.md)

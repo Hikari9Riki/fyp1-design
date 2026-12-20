@@ -4,7 +4,9 @@ Prepared 19 December 2026 for FYP1 implementation and FYP2 continuity.
 
 ## Current platform decision
 
-Design for a physical phone first, with a secondary wide layout. The Flask implementation below is the technical baseline from the report. The mobile runtime and data location need a separate decision. Demonstrate every core task on the phone and record whether a laptop is required. [Deployment options](06_system_architecture/system_architecture.md)
+**FYP1 deliverable — functional Flask web prototype.** Use a local laptop browser to demonstrate all five features, including real receipt extraction, user corrections and persistent ledger updates. Design the interface for mobile widths first and adapt it to the laptop screen.
+
+**Final product — standalone Flutter mobile application.** Run capture, OCR, duplicate checks, expense recording, funding and budgeting on the phone. The installed app must work with the laptop switched off and the phone offline. The Flask stack in this document describes the FYP1 prototype. See the [implementation handoff](06_system_architecture/system_architecture.md#standalone-flutter-application) for what carries forward.
 
 ## 1. Project direction
 
@@ -39,7 +41,7 @@ The directory contains several OCR experiments and two Android prototypes. The m
 | Deduplication | `compute_dedup_keys()`, `ingest()`: uppercase invoice ID and SHA-256 of merchant/date/total | Add original-file SHA-256, scope invoice IDs by merchant, recalculate fingerprints from confirmed values, enforce uniqueness atomically |
 | Funding aid | No implementation identified in the local RapidOCR application | Build funding service, DB records, status changes and UI |
 | Semester budget | No implementation identified in the local RapidOCR application | Build semester/category setup, weekly aggregation, dashboard and rollover |
-| Android prototypes | `module1/` and `p2_rapidocr_android/`: Capacitor, JavaScript receipt parser and bundled ML Kit | Candidates for the phone experience. Check compatibility with the required RapidOCR pipeline. |
+| Android prototypes | `module1/` and `p2_rapidocr_android/` use Capacitor, a JavaScript parser and ML Kit | Reference examples for camera and offline behaviour. Build the final interface in Flutter. |
 | Hosted experiment | `p2_rapidocr_host_test/`: Docker and reduced-memory CPU OCR settings | Reuse useful performance tuning after benchmarking locally |
 
 The current Flask upload routes call `ingest()` automatically. It saves qualifying results in the staging table and rejects lower-confidence results. The report requires a review-before-save workflow. We will change the integrated application so every scan first becomes a draft, with a separate confirmation endpoint. A draft has no impact on actual spending.
@@ -622,6 +624,8 @@ The existing receipt set contains 20 input photos and 20 result/reference images
 
 ### 12.1 Functional acceptance tests
 
+FYP1 covers F1–F22 and F24. F23 retains its original physical-phone purpose and belongs to the final Flutter milestone.
+
 | Test | Action | Expected result |
 | --- | --- | --- |
 | F1 | Upload a clear JPG/PNG | Merchant/date/items/total appear in draft with previews. Available funds unchanged before confirm. |
@@ -641,12 +645,13 @@ The existing receipt set contains 20 input photos and 20 result/reference images
 | F15 | Spend above category/funds | Actual value and negative remaining amount shown accurately. |
 | F16 | Close semester with positive remaining funds | Rollover transferred once, source history retained. |
 | F17 | Restart Flask and browser | Confirmed expenses, drafts, funding and budgets persist. |
-| F18 | Disconnect the Internet and test loss of a paired host separately | Verify offline behaviour and document any host dependency. |
+| F18 | Start the installed Flask prototype without Internet access | The browser, OCR models and SQLite workflows operate locally on the same laptop. |
 | F19 | Log a purchase during a holiday | It counts in the dated budget week. |
 | F20 | Correct an expense and retry | One transaction with the corrected value and balance. |
 | F21 | Change week and category | Only the intended summaries change. Conflicting or closed edits are rejected. |
 | F22 | Check repeats during creation and editing | Exact copies are blocked. Verified distinct purchases are counted once each. |
-| F23 | Complete all five journeys on a physical phone | Capture, manual input, review, comparison and term and aid updates work with touch. |
+| F23 | Final Flutter app only · Launch on a phone in airplane mode with the laptop off | All five journeys work on the device. Saved data persists after relaunch. |
+| F24 | FYP1 · Exercise the responsive Flask UI at compact and wide browser widths | Complete all five flows with local files and manual entry. Preserve the draft while resizing. |
 
 Add tests for transaction rollback after a failed insert, invalid receipt links, cross-semester category IDs, malformed monetary text, malformed dates, same invoice from different merchants and backup/restore.
 
@@ -664,13 +669,13 @@ Record OCR accuracy before and after user correction as separate measurements.
 | End-to-end completion | Percentage of test receipts whose final confirmed ledger totals match original evidence |
 | Duplicate performance | True duplicate detection rate and false duplicate warnings on independently verified purchases |
 | Latency | p50/p95 for preprocessing, OCR, parsing and review-ready response, cold and warm |
-| Resource usage | Record CPU, memory and scan latency by device. Report phone and host costs separately when paired. |
+| Resource usage | Measure peak memory and scan time on the FYP1 laptop. Record final phone measurements in a separate run. |
 
 For FYP1, prioritize total/date correctness after review, reliable duplicate prevention and exact database arithmetic. Propose a warm scan median below 10 seconds on the documented target laptop, and record actual results without treating the target as an achieved number. The historical 6.21-second median is a baseline for the existing v2 fresh-worker test, not an integrated result. Measure at least one image/PDF case while offline and verify no missing model assets or remotely hosted UI assets.
 
 ### 12.3 Demonstration dataset and procedure
 
-Prepare a clean demo database, free from previous test expenses. Use verified sample receipts and synthetic financial amounts. Demonstrate:
+On the demonstration laptop, start Flask, open the local URL and disconnect the Internet after setup. Show the compact layout first and expand it for the receipt comparison. Prepare a clean demo database, free from previous test expenses. Use verified sample receipts and synthetic financial amounts. Demonstrate:
 
 1. Create a 14-week semester and allocate budgets.
 2. Add expected PTPTN and mark a scholarship as received.
@@ -697,13 +702,13 @@ After FYP1 has a dependable expense ledger and semester data, implement the five
 
 Suggested dependency order: commitments and reserves, automated import/category classification, forecasting, then weekly alerts. Evolve the database with versioned migrations. Keep confirmed expense and funding records as the basis for financial reports.
 
-The Android prototypes provide an existing camera and file-picker flow to evaluate. Their ML Kit results cannot establish RapidOCR performance. Verify the chosen phone architecture against the same ground truth and record device-specific accuracy and memory use.
+The Flutter implementation should first reproduce the five validated prototype journeys offline. Use the same labelled inputs and accounting fixtures to compare results. The earlier Android prototypes provide camera-flow examples. Validate the on-device OCR integration independently.
 
 ## 14. Definition of FYP1 completion
 
-A complete FYP1 demonstration runs all five student tasks on a physical phone, including receipt capture and manual entry, review and saved-expense correction, duplicate checks, funding status and the 14-week budget through holidays. Verify persistence across restart and document the device, connectivity requirements and results from Section 12.
+A complete FYP1 demonstration runs the Flask prototype in a local browser. Show JPG, PNG and PDF extraction, editable review and manual entry, duplicate handling, pending and received funding, and the 14-week budget. Include a saved correction and a holiday expense. Restart Flask and reopen the browser to verify persistence.
 
-The development deliverable includes a working phone experience, documented deployment steps, database migration, anonymized test evidence, benchmarks and screenshots. Reconcile the selected runtime with the Flask architecture in the FYP report.
+Deliver the web prototype, setup instructions, migration, test evidence, measured laptop benchmarks and screenshots. Report F1–F22 and F24 for FYP1. Record F23 separately when the standalone Flutter app is available.
 
 ## 15. Local source index
 

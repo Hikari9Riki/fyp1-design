@@ -11,7 +11,9 @@ Paths in this table start at the FYP1 workspace root.
 | project_versions/module1 (`project_versions/module1/README.md`) | Separate Android prototype |
 | `project_versions/pocketledger_fyp1/` | Proposed destination for the integrated Flask application |
 
-Follow the [planned application tree](../TECHNICAL_DEVELOPMENT_PLAN.md#31-development-directory) when implementation begins. Start with the baseline parser, sample previews and tests. Create a clean instance directory for each development or demonstration environment.
+Keep the final Flutter project separate from the Flask prototype. Share design decisions, synthetic examples and expected results across the two implementations.
+
+For FYP1, follow the [planned application tree](../TECHNICAL_DEVELOPMENT_PLAN.md#31-development-directory) when implementation begins. Start with the baseline parser, sample previews and tests. Create a clean instance directory for each development or demonstration environment.
 
 | Proposed app directory | Ownership |
 | --- | --- |

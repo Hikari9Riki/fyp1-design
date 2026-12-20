@@ -12,7 +12,7 @@ Design a mobile-first app that helps a Malaysian university student answer two q
 
 ## Confirmed design decisions · 20 December 2026
 
-The phone is the primary device. Budget weeks run continuously through holidays. Students can verify genuine repeat purchases and edit saved expenses during an open semester. See the [phone flows](05_user_experience/wireframes/README.md) and [acceptance cases F19–F23](08_testing/test_cases.md).
+**FYP1** demonstrates the five features in a responsive Flask web app running locally on a laptop. **The final product** is a standalone Flutter mobile app with on-device OCR and storage. Both use a mobile-first design. See the [two-stage architecture](06_system_architecture/system_architecture.md). Budget weeks run continuously through holidays. Students can verify genuine repeat purchases and edit saved expenses during an open semester. See the [phone flows](05_user_experience/wireframes/README.md) and [acceptance cases F19–F23](08_testing/test_cases.md).
 
 ## Current version
 
@@ -33,7 +33,7 @@ The layout and palette are proposals. Add your screenshots in [03_design_referen
 | 03 · Design references | [Image folders and collection guide](03_design_references/README.md) |
 | 04 · Design system | [Colours](04_design_system/colours.md) · [Type](04_design_system/typography.md) · [Spacing](04_design_system/spacing.md) · [Components](04_design_system/components.md) · [Motion](04_design_system/animation.md) |
 | 05 · User experience | [Navigation](05_user_experience/information_architecture.md) · [Journeys](05_user_experience/user_flows.md) · [Screen specifications](05_user_experience/screen_specifications.md) · [Wireframes](05_user_experience/wireframes/README.md) |
-| 06 · System architecture | [Runtime](06_system_architecture/system_architecture.md) · [Database](06_system_architecture/database_design.md) · [API](06_system_architecture/api_specification.md) · [Business rules](06_system_architecture/business_logic.md) |
+| 06 · System architecture | [Flask prototype and Flutter app](06_system_architecture/system_architecture.md) · [Database](06_system_architecture/database_design.md) · [API](06_system_architecture/api_specification.md) · [Business rules](06_system_architecture/business_logic.md) |
 | 07 · AI pipeline | [Preprocessing](07_ai_pipeline/preprocessing.md) · [Extraction](07_ai_pipeline/ocr_extraction.md) · [Validation](07_ai_pipeline/receipt_validation.md) · [Evaluation](07_ai_pipeline/evaluation_metrics.md) |
 | 08 · Testing | [Test plan](08_testing/test_plan.md) · [18 cases](08_testing/test_cases.md) · [Acceptance criteria](08_testing/acceptance_criteria.md) |
 | 09 · Development standards | [Coding conventions](09_development_standards/coding_standards.md) · [Project structure](09_development_standards/project_structure.md) · [Roadmap](09_development_standards/development_roadmap.md) |

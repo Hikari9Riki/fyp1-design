@@ -1,5 +1,7 @@
 # Proposed Flask request contracts
 
+These HTTP routes belong to the FYP1 web prototype. In the standalone Flutter app, local services perform the equivalent operations on the phone. Preserve the data meanings and validation outcomes when moving to Dart.
+
 These are integration targets. The current prototype routes (`project_versions/p2_rapidocr 2/app.py`) expose scan processing, samples and staging history. The [full route list](../TECHNICAL_DEVELOPMENT_PLAN.md#10-web-routes-and-screen-integration) includes the proposed HTML views.
 
 | Request | Expected input | Success |

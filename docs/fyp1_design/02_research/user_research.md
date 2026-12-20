@@ -2,7 +2,7 @@
 
 **Status** · Proposed study. The design folder contains no completed student survey results.
 
-Recruit students who rely on different funding schedules and purchase methods. Run the first session on a physical phone. Include a camera denial and a return to a draft after switching apps. Use fictional financial data throughout. Record a participant code, the screen version, device width and whether help was needed. Ask the participant to think aloud. Keep the expected outcomes below for the observer.
+Recruit students who rely on different funding schedules and purchase methods. Use the responsive Flask web prototype on a laptop for the FYP1 session. Repeat on a physical phone with the standalone Flutter build later, including camera denial and recovery after switching apps. Use fictional financial data throughout. Record a participant code, the screen version, device width and whether help was needed. Ask the participant to think aloud. Keep the expected outcomes below for the observer.
 
 | Task prompt | What to observe |
 | --- | --- |

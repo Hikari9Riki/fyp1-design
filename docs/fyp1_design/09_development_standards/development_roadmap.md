@@ -13,4 +13,6 @@ The role split follows report Appendix B (`docs/current_progress/FYP 1.pdf`, p. 
 | Verification | Run [the test plan](../08_testing/test_plan.md), observe student tasks and fix failures | Recorded results and a repeatable demo |
 | Documentation | Update the report with final screens, measured results and limitations | Reconcile report §3.6, diagrams and the delivered feature list |
 
-The first design review should resolve how the receipt stays visible during corrections, which evidence distinguishes two similar purchases, and how students understand pending money.
+## Transition to the final Flutter application
+
+Use the FYP1 demonstration to validate the five workflows and collect student feedback. Freeze synthetic inputs and expected outcomes for use in both builds. Build the final screens and local services in Flutter and Dart, then verify on-device OCR, offline storage, draft recovery and balance calculations with the laptop switched off. [Architecture handoff](../06_system_architecture/system_architecture.md#implementation-handoff)
