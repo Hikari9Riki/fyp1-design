@@ -9,4 +9,8 @@ Start with prepare_with_stages (`project_versions/p2_rapidocr 2/pipeline.py`). T
 5. Blend ordinary grayscale and local contrast enhancement equally. The existing CLAHE parameters are 1.5 and an 8 × 8 grid. Compare results with plain grayscale on faded samples.
 6. Keep the original, transformation metadata and page index so a selected warning can be traced to the right preview. Release full-resolution working images between PDF pages.
 
-If the scan cannot produce usable text, offer retry or manual entry. No spending is posted by this stage. [Extraction](ocr_extraction.md)
+If the scan cannot produce usable text, offer retry or manual entry. No spending is posted by this stage. [Extraction](ocr_extraction.md) · [Fine-tuning plan](vlm_finetuning_plan.md)
+
+### Aspect-preserving scaling for fine-tuned models (v4)
+
+For Track A compact VLM inference and training (`M1`), use aspect-preserving resizing with white padding to `1280×960` (keeping tall thermal receipts unstretched so small decimal digits remain legible). Share the exact same preprocessing configuration between offline dataset preparation and runtime inference; any preprocessing change requires re-scoring on the frozen validation split.

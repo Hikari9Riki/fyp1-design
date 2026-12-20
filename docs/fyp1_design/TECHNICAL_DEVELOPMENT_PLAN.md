@@ -278,6 +278,10 @@ Use a signed document discount, and include each adjustment once. For inclusive-
 
 The audit returns specific flags for missing merchant/date/total, mismatch, low OCR confidence, low sharpness, ambiguous amount, truncated image and other relevant uncertainty. The existing 0.65 region and 0.8 aggregate confidence thresholds are starting points for calibration. An arithmetic pass and a high model score still require human confirmation.
 
+### 4.7 Receipt AI fine-tuning path (v4)
+
+To improve generalization to unseen Malaysian thermal receipts without breaking offline CPU or mobile constraints, v4 specifies a two-track fine-tuning plan using [amohseni/receipt_VLM_information_extraction](https://huggingface.co/datasets/amohseni/receipt_VLM_information_extraction) (`870` train / `97` test Malaysian receipts, split merchant-disjoint into `783` train / `87` val / `97` frozen test, plus `19` unique local campus receipts as `campus_ood`). Track A fine-tunes compact VLMs (`Florence-2-base` / `Donut-base`) exported to **ONNX INT8** (with `Qwen2.5-VL-3B-Instruct` QLoRA as a cloud teacher benchmark). Track B — the recommended production path — keeps `RapidOCR 3.10` bounding boxes and `items[]`, trains a compact **ONNX token/box classifier and total reranker** via weak alignment + auxiliary line-item supervision, and triggers Track A fallback selectively on low confidence or math failure. Both paths sit behind a pluggable `ReceiptExtractor` interface emitting the unchanged `schema_version = 1` draft contract for mandatory human Review. See [fine-tuning plan](07_ai_pipeline/vlm_finetuning_plan.md).
+
 ## 5. Feature 2 — Editable Digital Receipt and manual entry
 
 The report's Activity and Sequence diagrams (pp. 24–25) establish the intended order of extraction, user correction, duplicate analysis, transaction commit and dashboard refresh.
@@ -655,21 +659,21 @@ FYP1 covers F1–F22 and F24. F23 retains its original physical-phone purpose an
 
 Add tests for transaction rollback after a failed insert, invalid receipt links, cross-semester category IDs, malformed monetary text, malformed dates, same invoice from different merchants and backup/restore.
 
-### 12.2 OCR evaluation
+### 12.2 OCR and ML extraction evaluation
 
-Record OCR accuracy before and after user correction as separate measurements.
+Record raw extraction accuracy before user correction separately from post-review confirmed accuracy, scored on frozen `hf_test (n=97)`, `campus_ood (n=19 unique)`, and `synthetic_suite (n=9)`. Full equations (`TP`/`FP`/`FN`/`TN`, Precision, Recall, F1, Macro/Micro-F1, Exact-Match Accuracy, ANLS, CER, and ECE) and target promotion gates are specified in the [evaluation protocol](07_ai_pipeline/evaluation_metrics.md).
 
 | Metric | Measurement |
 | --- | --- |
-| Merchant/date/total accuracy | Count exact normalized matches against verified ground truth, divided by eligible receipts |
-| Character error rate | (Substitutions + deletions + insertions) / number of ground-truth characters |
-| Line-item extraction | Match item instances, then report precision, recall and F1 |
-| Math pass rate | Percentage of receipts passing full applicable amount reconciliation |
-| Review rate | Percentage needing user correction or incomplete-item review |
+| Field Precision, Recall & F1 | Per-field `TP/(TP+FP)`, `TP/(TP+FN)`, `2PR/(P+R)` plus Macro-F1 and Micro-F1 (`total_sen` uses strict `0 sen` tolerance) |
+| Joint & exact-match accuracy | Per-field normalized exact match, Ledger-Critical (`company + date + total_sen`), and All-4 VLM exact match on `hf_test` |
+| ANLS & Character Error Rate | Average Normalized Levenshtein Similarity (`company`, `address`) and `(S + D + I) / N_chars` |
+| Line-item extraction | 1-to-1 matched item instances (exact `line_total_sen` + description similarity `≥ 0.80`): Precision, Recall, and F1 |
+| Confidence calibration (`ECE`) | Expected Calibration Error (`M = 10` bins) validating Review warning thresholds (`p < 0.80`) |
+| Math pass & review rate | Percentage passing full amount reconciliation and percentage requiring user correction |
 | End-to-end completion | Percentage of test receipts whose final confirmed ledger totals match original evidence |
-| Duplicate performance | True duplicate detection rate and false duplicate warnings on independently verified purchases |
-| Latency | p50/p95 for preprocessing, OCR, parsing and review-ready response, cold and warm |
-| Resource usage | Measure peak memory and scan time on the FYP1 laptop. Record final phone measurements in a separate run. |
+| Duplicate performance | Tier A/B/C true duplicate Precision/Recall/F1 and false hard-blocks on distinct purchases |
+| Latency & resource usage | Cold/warm `p50`/`p95` offline CPU time (`≤ 5.0 s` / `≤ 8.0 s` promotion gate), peak RSS (`≤ 1,024 MB`), and disk footprint |
 
 For FYP1, prioritize total/date correctness after review, reliable duplicate prevention and exact database arithmetic. Propose a warm scan median below 10 seconds on the documented target laptop, and record actual results without treating the target as an achieved number. The historical 6.21-second median is a baseline for the existing v2 fresh-worker test, not an integrated result. Measure at least one image/PDF case while offline and verify no missing model assets or remotely hosted UI assets.
 

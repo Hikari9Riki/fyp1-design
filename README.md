@@ -20,6 +20,7 @@ PocketLedger AI helps Malaysian university students track irregular funding and 
 - [Research and scanner findings](docs/fyp1_design/02_research/README.md)
 - [Initial wireframes](docs/fyp1_design/05_user_experience/wireframes/README.md)
 - [Technical development plan](docs/fyp1_design/TECHNICAL_DEVELOPMENT_PLAN.md)
+- [Receipt AI fine-tuning and ML evaluation](docs/fyp1_design/07_ai_pipeline/vlm_finetuning_plan.md)
 - [Proposed acceptance checks](docs/fyp1_design/08_testing/acceptance_criteria.md)
 
 This milestone covers design and planning. Student testing and integrated verification are pending. References to the local progress report, experimental source code and receipt datasets appear as workspace paths. The design documents and feature image are included here.

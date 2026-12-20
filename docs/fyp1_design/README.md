@@ -10,6 +10,10 @@ Design a mobile-first app that helps a Malaysian university student answer two q
 | [Technical development plan](TECHNICAL_DEVELOPMENT_PLAN.md) | Architecture, scanner, data model, calculations, routes, team responsibilities and acceptance tests |
 | FYP1 progress report (`docs/current_progress/FYP 1.pdf`) | Scope in §§1.4–1.5, requirements in §3.3, system diagrams in §§3.4–3.5 and planned screens in §3.6 |
 
+## Design v4 direction · 21 December 2026
+
+With the v3 consumer UI approved, v4 adds a complete **Receipt AI Fine-Tuning Plan** grounded in [amohseni/receipt_VLM_information_extraction](https://huggingface.co/datasets/amohseni/receipt_VLM_information_extraction) (`870` train / `97` test Malaysian thermal receipts) and a formal **ML Evaluation Protocol** defining Accuracy, Precision, Recall, F1, Macro/Micro-F1, ANLS, CER, ECE, offline CPU latency, and memory promotion gates. See [fine-tuning plan](07_ai_pipeline/vlm_finetuning_plan.md) and [ML evaluation protocol](07_ai_pipeline/evaluation_metrics.md).
+
 ## Design v3 direction · 21 December 2026
 
 Following prototype testing, v3 removes developer jargon, CLI commands and verbose prose from student screens, adds a **Spending Donut Chart** and category icon badges to Home, upgrades mobile layout to a smooth **`100dvh` app shell** with snap-scrolling week/category pills and bottom sheets, and introduces subtle GPU-composited motion. See [Post-prototype visual and interaction review](02_research/post_prototype_ux_review.md) and the updated [v3 wireframes](05_user_experience/wireframes/README.md).
@@ -38,6 +42,6 @@ The layout and palette are proposals. Add your screenshots in [03_design_referen
 | 04 · Design system | [Colours](04_design_system/colours.md) · [Type](04_design_system/typography.md) · [Spacing](04_design_system/spacing.md) · [Components](04_design_system/components.md) · [Motion](04_design_system/animation.md) |
 | 05 · User experience | [Navigation](05_user_experience/information_architecture.md) · [Journeys](05_user_experience/user_flows.md) · [Screen specifications](05_user_experience/screen_specifications.md) · [Wireframes](05_user_experience/wireframes/README.md) |
 | 06 · System architecture | [Flask prototype and Flutter app](06_system_architecture/system_architecture.md) · [Database](06_system_architecture/database_design.md) · [API](06_system_architecture/api_specification.md) · [Business rules](06_system_architecture/business_logic.md) |
-| 07 · AI pipeline | [Preprocessing](07_ai_pipeline/preprocessing.md) · [Extraction](07_ai_pipeline/ocr_extraction.md) · [Validation](07_ai_pipeline/receipt_validation.md) · [Evaluation](07_ai_pipeline/evaluation_metrics.md) |
+| 07 · AI pipeline | [Preprocessing](07_ai_pipeline/preprocessing.md) · [Extraction](07_ai_pipeline/ocr_extraction.md) · [Validation](07_ai_pipeline/receipt_validation.md) · [Fine-tuning](07_ai_pipeline/vlm_finetuning_plan.md) · [Evaluation](07_ai_pipeline/evaluation_metrics.md) |
 | 08 · Testing | [Test plan](08_testing/test_plan.md) · [18 cases](08_testing/test_cases.md) · [Acceptance criteria](08_testing/acceptance_criteria.md) |
 | 09 · Development standards | [Coding conventions](09_development_standards/coding_standards.md) · [Project structure](09_development_standards/project_structure.md) · [Roadmap](09_development_standards/development_roadmap.md) |
