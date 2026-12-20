@@ -20,7 +20,7 @@ Motion clarifies where content came from and confirms user actions instantly wit
 | Tap primary button or card | Tactile press feedback `scale(0.98)` over `90 ms` | Subtle border/background shift only |
 | Open bottom sheet (`+`, `Original`, `Mark received`) | Fade backdrop `160 ms` and slide sheet up `260 ms` (`--ease-enter`), moving focus inside | Open immediately with same focus handling |
 | Close bottom sheet | Slide down `180 ms` (`--ease-exit`) and restore focus to trigger | Close immediately with same focus handling |
-| Select week or category pill | Switch active state immediately, smooth `scrollIntoView` centring on strip, fade list `120 ms` | Replace immediately |
+| Select week or category pill | Update active state, filtered total, URL (`history.pushState`) and rows in place — zero full-page reload and zero replay of entrance animations on headers or pill strips. Keep the strip's current `scrollLeft` and glide locally via `strip.scrollTo` (never jump back to `All weeks`); align instantly on initial mount. Cross-fade only `.expenses-list-body` over `150 ms` (`--ease-standard`) | Replace rows and align strip immediately without sliding |
 | Scan a receipt | Subtle skeleton shimmer with honest stage chip (`Checking file` → `Reading receipt` → `Ready`) | Keep stage label and static indicator |
 | Save an expense or payment | Announce confirmation toast (`RM28.50 saved`) and refresh totals once confirmed | Same toast and instant update |
 
