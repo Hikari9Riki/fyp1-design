@@ -1,5 +1,7 @@
 # Research for FYP1 design decisions
 
+[Post-prototype visual and interaction review](post_prototype_ux_review.md) captures v3 fixes from testing the v2 build (consumer language, spending donut dashboard, responsive `100dvh` scrolling and motion).
+
 [Student routines, device choices and motivation](student_device_and_motivation.md) reviews the five-feature MVP, explains the 14-week calendar decision and proposes the next usability tests.
 
 ## Student needs and scope

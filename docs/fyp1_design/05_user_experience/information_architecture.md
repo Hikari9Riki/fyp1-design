@@ -4,11 +4,11 @@ Use four destinations and a central **Add** action. The action opens a choice of
 
 | Compact navigation | Wide navigation | Contents |
 | --- | --- | --- |
-| Home | Dashboard | Available funds, pending aid, planned spending, week and recent expenses |
-| Expenses | Expenses | Saved entries, resumable drafts, filters and individual details |
-| Add | Add expense | Scan, upload JPG/PNG/PDF or enter manually |
-| Budget | Semester budget | Term setup, categories, weekly breakdown, rollover preview |
-| Funding | Funding | Expected payments, received aid and partial receipt form |
+| Home | Dashboard | Balance hero card, Spending Donut + category icon chips, plan bar and compact recent list |
+| Expenses | Expenses | Snap-scroll week/category pills, icon-badged history, drafts and detail view |
+| Add | Add expense | Bottom sheet choosing Scan/Upload or Manual entry |
+| Budget | Semester budget | Snap-scroll week strip (table on desktop), category limit bars and term close sheet |
+| Funding | Funding | Pending vs Received cards with `Mark received` bottom sheet |
 
 Place the five controls along the bottom on phones. Use a persistent navigation column with a prominent Add expense button on wide screens. Show the current destination in words and with a selection mark.
 

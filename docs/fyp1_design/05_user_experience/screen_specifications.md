@@ -24,8 +24,8 @@ Show the compact interface in a local browser, then widen it during receipt revi
 
 Launch the camera, file picker or manual form directly from the phone. Preserve the draft on interruption. Use local services on the device. Show budget weeks with dates, including breaks, and list each category with actual and planned RM values.
 
-## Responsive review
+## Responsive review and app shell (v3)
 
-On a wide screen, use a left preview pane and right form. On a narrow screen, keep the total and **View original** in reach. Restore focus, edits, page and zoom after comparison. If the on-screen keyboard covers Save, scroll the active field into view.
+Use a `100dvh` app shell on phones (`320–480 px`) with a single inner scroll container (`overscroll-behavior-y: contain`) and snap-scrolling week/category pill strips. Place secondary choices (`+` Add, `How it adds up`, `Mark received`, mobile `View original`) inside spring-eased bottom sheets. On tablet (`481–899 px`) sit Balance beside the Spending Donut. On desktop (`900–1440 px`) keep the persistent left rail, bento Home dashboard, 14-week chart above category limit cards, and sticky two-pane receipt review (`Original` beside the form). Restore focus, edits, page and zoom after comparison.
 
 [API details](../06_system_architecture/api_specification.md) · [Component states](../04_design_system/components.md)

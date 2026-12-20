@@ -1,86 +1,74 @@
-# First wireframes · Week 4
+# Wireframes (v3) · Week 4
 
-Use these sketches for the FYP1 Flask demo at a narrow browser width and as the starting point for the final Flutter screens. Test real camera and app-switching behaviour on the phone during the Flutter phase. The day is 28 Oct 2026. Follow the amounts from left to right and then down the page. [Example data](../../DESIGN_REQUIREMENTS.md)
+Low-word-count, consumer-first sketches for the FYP1 responsive app and final Flutter product. Zero developer commands, engine names or revision IDs appear in student screens. Follow the [Week 4 example data](../../DESIGN_REQUIREMENTS.md) and [v3 visual review](../../02_research/post_prototype_ux_review.md).
 
-## Phone setup and weekly dates
+## Home · Balance hero + Spending Donut
 
-Show **14 weeks including holidays** with the dates before setup is confirmed. In the sample plan, week 7 is 16–22 Nov 2026. A RM7.50 meal on 16 Nov counts in that week, including when the student is away from campus. Week 8 starts 23 Nov.
-
-## Home and purchase entry
+On phones, Home stacks **Balance → Spending Donut → Recent** inside a `100dvh` scroll container. On tablets and laptops, **Balance** and **Spending Donut** sit side by side in a bento row.
 
 ```text
 ┌────────────────────────────────┐    ┌────────────────────────────────┐
-│ Semester 1    Budget week 4/14 │    │ Add expense              Close │
-│ 26 Oct – 1 Nov                 │    │                                │
-│                                │    │ [ Take a photo               ] │
-│ Available now                  │    │ [ Choose image or PDF        ] │
-│ RM950.00         How it works  │    │                                │
-│ Pending aid        RM2,000.00  │    │ No receipt?                    │
-│                                │    │ [ Enter manually             ] │
-│ Semester spending              │    │                                │
-│ RM350.00 of RM1,400.00         │    │                                │
-│ RM1,050.00 remaining in plan   │    │                                │
-│                                │    │                                │
-│ [Scan receipt] [Add manually]  │    │                                │
-│ Home Expenses + Budget Funding │    │                                │
-└────────────────────────────────┘    └────────────────────────────────┘
+│ Semester 1 · Wk 4       [Hide] │    │ Add expense              Close │
+│ 26 Oct – 1 Nov                 │    │ ────────────────────────────── │
+│ ┌────────────────────────────┐ │    │ [ Camera / Scan receipt      ] │
+│ │ Available now     ⓘ        │ │    │ [ Upload JPG, PNG or PDF     ] │
+│ │ RM950.00                   │ │    │                                │
+│ │ [ Pending  RM2,000.00 ]    │ │    │ [ Enter manually             ] │
+│ │ [ Scan ]      [ Manual ]   │ │    └────────────────────────────────┘
+│ └────────────────────────────┘ │      Slide-up bottom sheet on "+"
+│ ┌────────────────────────────┐ │
+│ │ Spending       RM1,050 left│ │
+│ │      ╭──────────╮          │ │
+│ │    ╱   RM350.00   ╲        │ │
+│ │   │     Spent      │       │ │
+│ │    ╲              ╱        │ │
+│ │      ╰──────────╯          │ │
+│ │ [🍽 Food 57%] [📚 Books 17%]│ │
+│ │ [🚌 Ride 14%] [📱 Data 11%] │ │
+│ └────────────────────────────┘ │
+│ Recent                 See all │
+│ 🍽 Campus Bistro   -RM50.00    │
+│    21 Oct · Manual             │
+│ 📱 Data Plan       -RM40.00    │
+│    22 Oct · Manual             │
+│ Home Expenses  +  Budget Funds │
+└────────────────────────────────┘
 ```
 
-## Review and repeat upload
+Tapping or focusing any donut slice or icon chip pops that arc outward `4 px` and updates the centre label (e.g. `Food` / `RM200.00` / `57%`).
+
+## Receipt review & duplicate sheet
 
 ```text
 ┌────────────────────────────────┐    ┌────────────────────────────────┐
-│ Review receipt          Draft  │    │ Already saved                  │
-│ [ View original ]   Page 1/1   │    │                                │
-│ Merchant    [ Campus Café    ] │    │ This file matches a purchase.  │
-│ Date        [ 28 Oct 2026    ] │    │                                │
-│ Category    [ Food           ] │    │ Campus Café                    │
-│ Total    RM [ 28.50          ] │    │ 28 Oct 2026 · Food             │
-│ Check total against receipt.   │    │ RM28.50                        │
-│ Items                     Edit │    │                                │
-│                                │    │ [ View saved expense         ] │
-│ [ Save expense               ] │    │ [ Back to Home               ] │
-│   Finish later                 │    │                                │
-└────────────────────────────────┘    └────────────────────────────────┘
+│ Review                  [Draft]│    │ Already saved                  │
+│ Merchant   [ Campus Café     ] │    │                                │
+│ Date       [ 28 Oct 2026     ] │    │ 🍽 Campus Café                 │
+│ Category   [ Food            ] │    │ 28 Oct · RM28.50               │
+│ Total   RM [ 28.50 ] [Original]│    │                                │
+│ ⚠ Photo looks blurry — check   │    │ [ Open saved expense         ] │
+│ ▸ Items (2)                    │    │ [ Back to Home               ] │
+│ [ Save ]      Finish later     │    └────────────────────────────────┘
+└────────────────────────────────┘
 ```
 
-Save once to show RM921.50 available. Upload the same file to see the second screen. For a missing amount, the Total field starts blank. For a possible match across different files, show both records and a route back to review.
+On phones, **`[Original]`** opens a slide-up sheet preserving edits, page and zoom. On desktop (`≥ 900 px`), the receipt sits in a sticky left pane beside the form. No float blur scores (`Sharpness: 42.1`) or library names appear.
 
-## Compare a repeat or edit a purchase on a phone
-
-These are separate examples. On a phone each occupies a single screen. Stack records vertically and keep the primary action reachable with the keyboard open.
-
-```text
-Possible repeat · 28 Oct       Edit expense · Review changes
-
-Campus Café · RM7.50           Campus Café · Food
-Saved        12:15             Old amount       RM28.50
-New          18:40             New amount       RM26.50
-                               Balance          +RM2.00
-Reason [Separate dinner]       After saving    RM923.50
-
-[View saved expense]           [Save changes]
-[Save as separate purchase]    [Back to edit]
-```
-
-The comparison assumes two verified purchase times. Without a distinct reference or time and a reason, keep the separate-save action unavailable and explain what is missing. An identical file opens the original directly. The edit example starts from RM921.50 and updates a single saved purchase.
-
-## Funding and budget after the RM500 payment
+## Funding sheet & swipeable 14-week budget
 
 ```text
 ┌────────────────────────────────┐    ┌────────────────────────────────┐
-│ Funding               Add aid  │    │ Semester budget       Week 4   │
-│ Available now     RM1,421.50   │    │ [ Term ] [ Select week ]       │
+│ Funding                    [+] │    │ Budget           RM1,050 left  │
+│ Available          RM1,421.50  │    │ ‹ [W2] [W3] [● W4 · Oct 26] ›  │
 │                                │    │                                │
-│ Pending           RM1,500.00   │    │ Term spent          RM378.50   │
-│ PTPTN             RM1,500.00   │    │ Plan              RM1,400.00   │
-│ [ Record payment             ] │    │ Remaining         RM1,021.50   │
-│                                │    │                                │
-│ Received          RM1,700.00   │    │ Food                           │
-│ Scholarship       RM1,200.00   │    │ RM228.50 of RM700.00           │
-│ PTPTN               RM500.00   │    │ RM471.50 left   View expenses  │
-│                                │    │ [ Edit allocations           ] │
+│ Pending            RM1,500.00  │    │ RM378.50 of RM1,400.00 plan    │
+│ 🏦 PTPTN           RM1,500.00  │    │ ▓▓▓░░░░░░░░░░░░░               │
+│    [ Mark received ]           │    │                                │
+│                                │    │ 🍽 Food             RM471 left │
+│ Received           RM1,700.00  │    │    ▓▓▓▓▓░░░░░░░ RM228 / RM700  │
+│ 🎓 Scholarship     RM1,200.00  │    │ 🚌 Transport        RM150 left │
+│ 🏦 PTPTN             RM500.00  │    │    ▓▓▓░░░░░░░░░ RM50 / RM200   │
 └────────────────────────────────┘    └────────────────────────────────┘
 ```
 
-For the secondary desktop review, put the full receipt to the left of the editable form. For desktop Budget, place the 14-week chart above the category table. The [reference folders](../../03_design_references/README.md) collect visual examples for the next pass.
+Swipe the horizontal week pill strip (`scroll-snap-type: x proximity`) to inspect any of the 14 continuous weeks (including holiday week 7). On desktop, show the full 14-week bar chart above the category limit grid.

@@ -25,7 +25,7 @@ Use **Dashboard**, **Expenses**, **Funding** and **Semester budget** as the main
 | Screen | What the student needs to see and do | States to sketch |
 | --- | --- | --- |
 | Semester setup | Enter a name and start date. Show the calculated end date, 14 continuous weeks including holidays, opening rollover and editable category allocations. | First launch, overlapping dates, no categories, plan above received funds |
-| Dashboard | Show semester, week number, available funds, pending aid, planned and actual spending, recent expenses and quick actions. Explain the available amount on demand. | Empty term, active term, negative funds, draft awaiting review |
+| Dashboard | Show a compact Balance hero (`RM950.00` available, `Pending` pill, `[Scan]` and `[Manual]`), a **Spending Donut Chart** (max 5 categories + *Other*, centre total, interactive category icon chips), remaining plan bar and icon-badged recent list. Explain how balance adds up in a bottom sheet. | Empty term, active term, negative funds, draft awaiting review |
 | Scan receipt | Choose JPG, PNG or PDF. Show the selected file and local processing progress. Offer a camera action when available. | Processing, unsupported file, unreadable page, blurred image, retry or enter manually |
 | Receipt review | Compare the source image with editable fields. Correct merchant, date, items, adjustments and total. Choose a category. Save, resume later or discard. | Clean scan, missing total, conflicting subtotal, incomplete items, duplicate |
 | Manual entry | Require merchant or description, date, category and positive amount. Allow an optional reference or note. | No receipt, invalid amount, date outside semester, suspected duplicate |
@@ -60,6 +60,9 @@ Use this fictional example across the screens. The semester starts on 5 October 
 
 - [ ] A first-time student can start a semester and record a purchase without a receipt.
 - [ ] Every money field uses RM and two decimal places. Dates include an unambiguous month name in read-only views.
+- [ ] Student screens use concise consumer wording — zero CLI commands, library names, revision numbers, raw blur floats or developer banners.
+- [ ] Home displays a Spending Donut Chart (max 5 categories + *Other*, centre KPI, tap/keyboard-accessible category icon chips) paired with limit bars on Budget.
+- [ ] Mobile layout uses a `100dvh` app shell (`overscroll-behavior-y: contain`), horizontal snap-scrolling week/category pills and smooth bottom sheets respecting `prefers-reduced-motion`.
 - [ ] A student can identify which receipt field needs attention and see the original while correcting it.
 - [ ] Pending, received, duplicate and overspent states have text labels. Colour is an additional cue.
 - [ ] Keyboard users can reach each control, see focus and return to the affected field after an error.

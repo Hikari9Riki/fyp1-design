@@ -8,7 +8,8 @@ These are proposed release checks. Tick a box only when an integrated run suppli
 - [ ] **R4 · Aid** — Pending money is excluded from available funds. A partial or repeated payment updates the outstanding amount exactly once. F10–F12.
 - [ ] **R5 · Semester** — Week boundaries, category totals, overspending and rollover reconcile to the ledger. F13–F16, F19.
 - [ ] **Holiday and editing rules** — Verify a break purchase, changes of date, category and amount, conflict handling and a reviewed repeat. F19–F22.
-- [ ] **Responsive Flask demonstration** — Complete all five features in the local browser, including narrow-screen review, file upload and manual recovery. Record browser size, laptop configuration and offline results. F24.
+- [ ] **Responsive Flask demonstration** — Complete all five features in the local browser, including narrow-screen review, file upload and manual recovery. Verify the `100dvh` app shell, horizontal snap-scrolling week/category pills with zero overflow at `360 px`, and `prefers-reduced-motion` support. Record browser size, laptop configuration and offline results. F24.
+- [ ] **Consumer clarity and visual dashboard (v3)** — Confirm zero CLI commands, library names, hash/revision IDs, raw blur floats or developer banners appear in student views. Verify the Home Spending Donut reconciles to confirmed category totals, updates its centre KPI on tap and keyboard focus (`Tab`/`Enter`), and renders a neutral ring at `RM0.00`.
 - [ ] **Usability** — Complete every main task at narrow and wide widths. Test keyboard navigation, zoom, warning text and form recovery.
 - [ ] **Recovery** — Verify rollback, restart and restore including the receipt originals. F17 and failure cases.
 - [ ] **Report evidence** — Capture the dashboard, scan and review, funding and budget views using fictional data. Document the tested build and known limitations.

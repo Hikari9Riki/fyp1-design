@@ -10,6 +10,10 @@ Design a mobile-first app that helps a Malaysian university student answer two q
 | [Technical development plan](TECHNICAL_DEVELOPMENT_PLAN.md) | Architecture, scanner, data model, calculations, routes, team responsibilities and acceptance tests |
 | FYP1 progress report (`docs/current_progress/FYP 1.pdf`) | Scope in §§1.4–1.5, requirements in §3.3, system diagrams in §§3.4–3.5 and planned screens in §3.6 |
 
+## Design v3 direction · 21 December 2026
+
+Following prototype testing, v3 removes developer jargon, CLI commands and verbose prose from student screens, adds a **Spending Donut Chart** and category icon badges to Home, upgrades mobile layout to a smooth **`100dvh` app shell** with snap-scrolling week/category pills and bottom sheets, and introduces subtle GPU-composited motion. See [Post-prototype visual and interaction review](02_research/post_prototype_ux_review.md) and the updated [v3 wireframes](05_user_experience/wireframes/README.md).
+
 ## Confirmed design decisions · 20 December 2026
 
 **FYP1** demonstrates the five features in a responsive Flask web app running locally on a laptop. **The final product** is a standalone Flutter mobile app with on-device OCR and storage. Both use a mobile-first design. See the [two-stage architecture](06_system_architecture/system_architecture.md). Budget weeks run continuously through holidays. Students can verify genuine repeat purchases and edit saved expenses during an open semester. See the [phone flows](05_user_experience/wireframes/README.md) and [acceptance cases F19–F23](08_testing/test_cases.md).
