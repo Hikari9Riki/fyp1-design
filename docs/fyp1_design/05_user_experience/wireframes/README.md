@@ -1,10 +1,10 @@
-# Wireframes (v3) · Week 4
+# Wireframes (v5 Flutter mobile) · Week 4
 
-Low-word-count, consumer-first sketches for the FYP1 responsive app and final Flutter product. Zero developer commands, engine names or revision IDs appear in student screens. Follow the [Week 4 example data](../../DESIGN_REQUIREMENTS.md) and [v3 visual review](../../02_research/post_prototype_ux_review.md).
+Low-word-count, consumer-first sketches for the standalone offline FYP1/FYP2 Flutter mobile app. Zero developer commands, framework/engine names or revision IDs appear in student screens. Follow the [Week 4 example data](../../DESIGN_REQUIREMENTS.md) and [v3 visual review](../../02_research/post_prototype_ux_review.md).
 
 ## Home · Balance hero + Spending Donut
 
-On phones, Home stacks **Balance → Spending Donut → Recent** inside a `100dvh` scroll container. On tablets and laptops, **Balance** and **Spending Donut** sit side by side in a bento row.
+On phones (`< 600 dp`), Home stacks **Balance → Spending Donut → Recent** inside a Flutter `SafeArea` + `Scaffold` single-scroll viewport. On foldables and expanded tablets (`>= 600 dp`), **Balance** and **Spending Donut** sit side by side in a bento row.
 
 ```text
 ┌────────────────────────────────┐    ┌────────────────────────────────┐
@@ -35,7 +35,7 @@ On phones, Home stacks **Balance → Spending Donut → Recent** inside a `100dv
 └────────────────────────────────┘
 ```
 
-Tapping or focusing any donut slice or icon chip pops that arc outward `4 px` and updates the centre label (e.g. `Food` / `RM200.00` / `57%`).
+Tapping or focusing any donut slice or icon chip pops that arc outward `4 dp` and updates the centre label (e.g. `Food` / `RM200.00` / `57%`).
 
 ## Receipt review & duplicate sheet
 
@@ -52,7 +52,7 @@ Tapping or focusing any donut slice or icon chip pops that arc outward `4 px` an
 └────────────────────────────────┘
 ```
 
-On phones, **`[Original]`** opens a slide-up sheet preserving edits, page and zoom. On desktop (`≥ 900 px`), the receipt sits in a sticky left pane beside the form. No float blur scores (`Sharpness: 42.1`) or library names appear.
+On phones, **`[Original]`** opens a `showModalBottomSheet` containing an `InteractiveViewer` while preserving edits, page and zoom. On expanded tablets (`>= 840 dp`), the receipt sits in a persistent left pane beside the form. No float blur scores (`Sharpness: 42.1`) or library names appear.
 
 ## Funding sheet & swipeable 14-week budget
 
@@ -71,4 +71,4 @@ On phones, **`[Original]`** opens a slide-up sheet preserving edits, page and zo
 └────────────────────────────────┘    └────────────────────────────────┘
 ```
 
-Swipe the horizontal week pill strip (`scroll-snap-type: x proximity`) to inspect any of the 14 continuous weeks (including holiday week 7). On desktop, show the full 14-week bar chart above the category limit grid.
+Swipe the horizontal `ListView` week pill strip (persistent `ScrollController`, never resetting to `All weeks`) to inspect any of the 14 continuous weeks (including holiday week 7). On expanded tablets (`>= 840 dp`), show the full 14-week bar chart above the category limit grid.

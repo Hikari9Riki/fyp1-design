@@ -89,8 +89,8 @@ Low `ECE` (`≤ 0.08`) ensures that calibrated probabilities accurately drive Re
 | --- | --- | --- |
 | Arithmetic pass rate | Receipts passing full reconciliation ([validation rules](receipt_validation.md)) ÷ attempted receipts (report missing totals separately) | Diagnostic; never substitute for exact `total_sen` |
 | Duplicate detection (Tiers A/B/C) | Precision, Recall, and F1 on verified repeats (`TP / (TP + FP)`, `TP / (TP + FN)`); track distinct purchases wrongly flagged | `1.00` Tier-A recall; `0` false hard-blocks on distinct purchases |
-| Offline CPU latency | Median (`p50`) and `p95` time to draft review (cold start vs warm engine) on target laptop with network disabled | `p50 ≤ 5.0 s`, `p95 ≤ 8.0 s` |
-| Memory & artifact size | Peak process RSS (`MB`) and quantized model disk footprint (`MB`) | Peak RSS `≤ 1,024 MB` |
+| On-device Android & offline batch latency | Warm scan `p50`/`p95` on target Android phone in airplane mode (`Isolate` + `ONNX Runtime Mobile`), plus offline Python batch CPU latency (`ml/`) | **Mobile:** `p50 ≤ 3.5 s`, `p95 ≤ 6.0 s` · **Desktop batch:** `p50 ≤ 5.0 s`, `p95 ≤ 8.0 s` |
+| Memory & artifact size | On-device mobile memory delta (`MB`), offline batch peak RSS (`MB`), and bundled model disk footprint (`MB`) | **Mobile delta:** `≤ 350 MB`, `M2` head `< 50 MB` · **Desktop RSS:** `≤ 1,024 MB` |
 | Post-review recording quality | Correctly confirmed totals and dates ÷ attempted student tasks (including abandoned drafts) | `≥ 98%` after human Review |
 
 ## 5. Standardized model comparison table and target release gates

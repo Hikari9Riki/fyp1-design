@@ -1,6 +1,6 @@
 # Colour roles
 
-Use these semantic tokens across the Flask prototype and the final Flutter app. Every text pair keeps a minimum contrast target of 4.5 to 1. Preserve meaning when adding future themes.
+Use these semantic tokens inside Flutter Material 3 `ColorScheme` and a custom `ThemeExtension` across the standalone FYP1/FYP2 mobile app. Every text pair keeps a minimum contrast target of 4.5 to 1. Preserve meaning when adding future themes.
 
 ## Core semantic roles
 

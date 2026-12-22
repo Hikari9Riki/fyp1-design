@@ -1,6 +1,6 @@
 # FYP1 design requirements
 
-The final product serves an IIUM student using a phone between classes. Prototype the same journeys in a responsive Flask website for FYP1. Demonstrate them in a laptop browser at narrow and wide widths. Validate the standalone Flutter experience separately on a phone.
+FYP1 targets an IIUM student using an Android smartphone between classes and is delivered directly as a **100% standalone offline Flutter mobile application** (physical phone or Android emulator, with no laptop server required). Design compact phone portrait (`360–430 dp`) first and adapt cleanly to split-screen and tablet widths (`>= 600 dp`), where receipt evidence and form fields sit side by side.
 
 Design mobile screens first. Prioritize one-handed entry, readable totals, a camera or file picker, and recovery after switching apps. A larger screen can put evidence and form fields side by side.
 
@@ -62,7 +62,7 @@ Use this fictional example across the screens. The semester starts on 5 October 
 - [ ] Every money field uses RM and two decimal places. Dates include an unambiguous month name in read-only views.
 - [ ] Student screens use concise consumer wording — zero CLI commands, library names, revision numbers, raw blur floats or developer banners.
 - [ ] Home displays a Spending Donut Chart (max 5 categories + *Other*, centre KPI, tap/keyboard-accessible category icon chips) paired with limit bars on Budget.
-- [ ] Mobile layout uses a `100dvh` app shell (`overscroll-behavior-y: contain`), horizontal snap-scrolling week/category pills and smooth bottom sheets respecting `prefers-reduced-motion`.
+- [ ] Mobile layout uses a Flutter `SafeArea` + `Scaffold` single-scroll viewport with platform physics, horizontal `ListView`/`ChoiceChip` week and category strips preserving `ScrollController` offset across filter taps, and `showModalBottomSheet` sheets respecting `MediaQuery.disableAnimationsOf(context)`.
 - [ ] A student can identify which receipt field needs attention and see the original while correcting it.
 - [ ] Pending, received, duplicate and overspent states have text labels. Colour is an additional cue.
 - [ ] Keyboard users can reach each control, see focus and return to the affected field after an error.

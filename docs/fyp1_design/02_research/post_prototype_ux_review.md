@@ -1,8 +1,8 @@
 # Post-prototype visual and interaction review
 
-**FYP1 design v3 · 21 December 2026 · Evidence from testing the v2 Flask and mobile browser build**
+**Historical v3 UX review (21 December 2026) · Evidence from testing the early v2 web build, carried into v5 standalone Flutter mobile**
 
-Testing the working v2 prototype showed that all five financial flows operate correctly, yet the interface reads like an engineering harness rather than a student budgeting app. This note records the six usability issues observed, ties each fix to UX and platform guidance, and defines concrete copy, chart, scroll and motion rules for v3.
+Testing the early v2 web prototype showed that all five financial flows operate correctly, yet the interface read like an engineering harness rather than a student budgeting app. This historical note records the six usability issues observed, ties each fix to UX and platform guidance, and translates the concrete copy, chart, scroll and motion rules directly into our v5 standalone Flutter mobile design.
 
 [Observed issues](#six-issues-observed-in-the-v2-build) · [Copy rewrites](#developer-to-student-microcopy) · [Visual chart rule](#why-a-spending-donut-belongs-on-home) · [Scroll and motion](#responsive-app-shell-scroll-and-motion) · [Checks](#formative-evaluation-checks)
 
@@ -51,9 +51,22 @@ A **donut chart** answers *"Where did my money go?"* in under two seconds while 
 - Put secondary workflows (`+` Add options, `How it adds up`, `Mark received`, mobile `View original`) into spring-eased bottom sheets rather than inline page expansion.
 - Animate only GPU-friendly properties (`transform`, `opacity`, SVG `stroke-dashoffset`), keep financial balances stable while saving (no rolling number tickers), and disable decorative movement under `prefers-reduced-motion: reduce`.
 
+## v5 Flutter mobile translation
+
+Because v5 delivers FYP1 directly as a standalone offline Flutter mobile application, each v3 web UX fix maps to a native Flutter Material 3 counterpart:
+
+| v3 web prototype fix | v5 native Flutter counterpart |
+| --- | --- |
+| `100dvh` app shell + `overscroll-behavior-y: contain` | `Scaffold` + `SafeArea` + single `CustomScrollView` / `ListView` with platform scroll physics |
+| CSS `scroll-snap-type` pill strips preserving `scrollLeft` | Horizontal `ListView` of `ChoiceChip`s holding a persistent `ScrollController` (gliding locally via `animateTo`, never resetting to `0.0` / `All weeks`) |
+| Animated list cross-fade without page reload | `AnimatedSwitcher` (`150 ms`) wrapping only the expense rows container inside a stationary header and filter strips |
+| SVG spending donut | `CustomPainter` Spending Donut (`420 ms` sweep, `4 dp` active pop, neutral ring at `RM0.00`) |
+| Slide-up HTML bottom sheets | `showModalBottomSheet` with drag handle, focus trap and focus return |
+| `@media (prefers-reduced-motion: reduce)` | `MediaQuery.disableAnimationsOf(context)` |
+
 ## Formative evaluation checks
 
-Run these quick checks alongside the [student usability session](user_research.md) on a `360–430 px` phone width and a `1280 px` laptop:
+Run these quick checks alongside the [student usability session](user_research.md) on a physical Android phone (`360–430 dp`) and split-screen / tablet width (`>= 600 dp`):
 
 1. **5-second glance test:** Without reading paragraphs, can a student name their available balance, pending aid and top spending category from the Home donut?
 2. **Zero-jargon sweep:** Confirm zero CLI commands, package names, revision IDs, hash strings or raw float scores appear anywhere on student screens.

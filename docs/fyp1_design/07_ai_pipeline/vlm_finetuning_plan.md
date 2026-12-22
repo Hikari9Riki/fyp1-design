@@ -10,7 +10,7 @@ Hand-written layout heuristics over raw OCR struggle to generalize reliably to u
 - **Merchant-disjoint local thermal evaluation (`19` unique receipts, `11` merchants):** In the deskewed + adaptive-fallback RapidOCR run (`reports/EVALUATION.md`), rule-tuned extraction reached `13/13 (100.0%)` exact `total_sen` on the `7` development merchants, but dropped to **`3/7 (42.9%)`** on **`4` completely unseen held-out merchants** (missing `4` faded totals; combined `16/20`, arithmetic pass `13/20`, item F1 `87.2%`, median latency `8,801 ms`).
 - **Hardware constraint:** Unquantized `3B` vision-language models (such as local Ollama `qwen2.5vl:3b`) exceed the memory and compute envelope of typical `7.5–8 GB` RAM CPU-only student laptops (Intel UHD integrated graphics) and cannot ship inside an offline mobile app.
 
-**Design objective:** Fine-tune compact models on a cloud GPU (Google Colab / Kaggle T4 or L4), export quantized runtime artifacts (**ONNX INT8**, with an **ONNX Runtime Mobile / TFLite** path for the final Flutter app), and run **100% offline on laptop CPU** within `≤ 5.0 s` median latency and `≤ 1,024 MB` peak RSS — without removing the student Review step.
+**Design objective:** Fine-tune compact models **offline on desktop / cloud GPU** (`ml/` Python pipeline — Google Colab / Kaggle T4 or L4), export quantized runtime artifacts (**`assets/models/receipt_hybrid_v2.onnx` + `calibration_v2.json`**, with optional ONNX INT8 VLM candidate), and run **100% offline inside the standalone FYP1 Flutter mobile app** via `ONNX Runtime Mobile` (within on-device Android `p50 ≤ 3.5 s` / `p95 ≤ 6.0 s`, memory delta `≤ 350 MB`, head `< 50 MB`, and offline desktop batch evaluation `p50 ≤ 5.0 s`, peak RSS `≤ 1,024 MB`) — without removing the student Review step.
 
 ## 2. Primary dataset specification
 
@@ -93,10 +93,10 @@ flowchart LR
 
 | ID | Architecture | Approx. size (INT8 / disk) | Runtime target | Strengths & limits |
 | --- | --- | ---: | --- | --- |
-| **M0** | `OpenCV` + `RapidOCR 3.10` (ONNX CPU) + `layout_parser.py` | Existing (`~20 MB`) | Offline CPU & Flutter baseline | Preserves bounding boxes and `items[]`; brittle total/date rules on unseen merchants (`3/7` on `campus_ood` held-out) |
-| **M1** | **Track A — Compact End-to-End VLM:** `microsoft/Florence-2-base` (`0.23B`) and/or `naver-clova-ix/donut-base` (`0.20B`) fine-tuned directly on `image → JSON` | `~220–280 MB` ONNX INT8 | Offline laptop CPU (`~1.5–4.0 s` target) | Reads faded/skewed thermal text without intermediate OCR error cascade; no native `items[]` or polygon boxes unless multi-task trained |
-| **Teacher** | `Qwen2.5-VL-3B-Instruct` with 4-bit QLoRA (`r=16, alpha=32`) | Cloud GPU only | Not shipped on laptop | Accuracy upper-bound benchmark on `hf_test` and offline teacher for pseudo-labelling ambiguous OCR crops |
-| **M2** | **Track B — Hybrid Extractor (Recommended):** `RapidOCR 3.10` + fine-tuned ONNX token/box classifier & total reranker (`LayoutLMv3-base` INT8 or compact BiLSTM/MLP head over text + `[x0, y0, x1, y1]`) + selective M1 fallback | `< 50 MB` head (`~130 MB` if LayoutLMv3 INT8) | Offline laptop CPU (`< 3.0 s` target) & Flutter (`ONNX Runtime Mobile` / `TFLite`) | Keeps exact `field_evidence` polygons and `items[]` recovery; triggers M1 fallback only when `total_sen`/`date` confidence `< 0.80` or arithmetic fails |
+| **M0** | Offline OCR boxes + deterministic Dart/Python spatial rule parser | Existing (`~20 MB`) | On-device Flutter fallback & offline baseline | Preserves bounding boxes and `items[]`; brittle total/date rules on unseen merchants (`3/7` on `campus_ood` held-out) |
+| **M1** | **Track A — Compact End-to-End VLM:** `microsoft/Florence-2-base` (`0.23B`) and/or `naver-clova-ix/donut-base` (`0.20B`) fine-tuned directly on `image → JSON` | `~220–280 MB` ONNX INT8 | Offline desktop / future high-RAM mobile fallback | Reads faded/skewed thermal text without intermediate OCR error cascade; no native `items[]` or polygon boxes unless multi-task trained |
+| **Teacher** | `Qwen2.5-VL-3B-Instruct` with 4-bit QLoRA (`r=16, alpha=32`) | Cloud GPU only | Not shipped on phone | Accuracy upper-bound benchmark on `hf_test` and offline teacher for pseudo-labelling ambiguous OCR crops |
+| **M2** | **Track B — Hybrid Extractor (Recommended FYP1 mobile default):** On-device offline OCR boxes + fine-tuned ONNX row-role classifier & candidate `total_sen` reranker (`receipt_hybrid_v2.onnx`, `103.7 KB`) | `< 50 MB` head (`103.7 KB` MLP/logistic ONNX) | **On-device Flutter (`ONNX Runtime Mobile`)** & offline desktop evaluation | Keeps exact `field_evidence` polygons and `items[]` recovery; triggers M1 fallback only when supported and confidence `< 0.80` or math fails |
 
 ### 3.2 Track A — Compact VLM fine-tuning (`Florence-2-base` / `Donut-base`)
 
@@ -146,7 +146,7 @@ Thermal receipts are orientation-sensitive and edge-sensitive. Only apply transf
 
 1. **Temperature scaling:** Fit a scalar temperature `T` per field head on `val_ft (87)` minimizing negative log-likelihood, then verify reliability with Expected Calibration Error (`ECE`, `M = 10` bins) defined in the [ML evaluation protocol](evaluation_metrics.md).
 2. **Consumer warning mapping:** Map calibrated field confidence `< 0.80` (or any arithmetic mismatch) directly to v3 plain-language Review prompts (`Check this amount`, `Confirm purchase date`, `Check store name`) — never display raw logit floats or model IDs to students.
-3. **Pluggable `ReceiptExtractor` interface:** Keep `services/ocr.py` behind a clean provider contract (`rapidocr_rules` | `hybrid_onnx` | `compact_vlm_onnx`) emitting the exact unchanged `schema_version = 1` draft JSON. Store the model version string inside internal benchmark metadata and audit logs only.
+3. **Pluggable `ReceiptExtractor` interface:** Keep `lib/data/ocr/receipt_extractor.dart` (Dart on-device) and `ml/` benchmark scripts behind a clean provider contract (`rule_fallback` | `hybrid_onnx` | `compact_vlm_onnx`) emitting the exact unchanged `schema_version = 1` draft JSON. Store the model version string inside internal benchmark metadata and audit logs only.
 4. **No auto-posting guarantee:** Even at calibrated confidence `0.99` and `math_passed = true`, every scanned receipt opens as a `draft` requiring explicit student confirmation before entering the expense ledger.
 
 ## 6. Model promotion gate
@@ -155,13 +155,13 @@ A fine-tuned model (`M1` or `M2`) replaces the `M0` baseline default **only if e
 
 1. Improves **Ledger-Critical Macro-F1** (`company_name`, `date`, `total_sen`) over `M0` on **both** `hf_test (n = 97)` and `campus_ood (n = 19)`.
 2. Improves or matches `0-sen` exact-match **Accuracy** and **F1** on `total_sen` without introducing more than `1` new hallucinated non-null prediction on blurred/blank fields.
-3. Meets offline laptop CPU budgets: **`p50 ≤ 5.0 s`**, **`p95 ≤ 8.0 s`**, and **peak RSS `≤ 1,024 MB`** with networking disabled (`F18`).
-4. Preserves `items[]` F1 within `≥ 0.0` delta of `M0` (no regression on itemized supermarket receipts) and passes functional tests `F1–F4` and `F18` in [test cases](../08_testing/test_cases.md).
+3. Meets **both** offline desktop batch evaluation budgets (`p50 ≤ 5.0 s`, `p95 ≤ 8.0 s`, peak RSS `≤ 1,024 MB`) **and** on-device Android mobile gates (warm scan `p50 ≤ 3.5 s`, `p95 ≤ 6.0 s`, memory delta `≤ 350 MB`, bundled `M2` head `< 50 MB`) in airplane mode (`F18`, `F23`).
+4. Preserves `items[]` F1 within `≥ 0.0` delta of `M0` (no regression on itemized supermarket receipts) and passes functional tests `F1–F4`, `F18`, and `F23` in [test cases](../08_testing/test_cases.md).
 5. Produces a clean, reproducible evaluation bundle (`evaluation.json` + redacted `EVALUATION.md`) recording commit hash, dataset revision/SHA, quantization mode, seeds, hardware specs, and full confusion counts (`TP`, `FP`, `FN`, `TN`).
 
-## 7. FYP2 Flutter portability path
+## 7. FYP1 Flutter on-device bundling & FYP2 tuning
 
-- `M2` (RapidOCR/ML Kit text boxes + compact `< 50 MB` ONNX/TFLite box classifier) ports directly to **on-device Flutter** via `ONNX Runtime Mobile` or `TFLite` without requiring a laptop server (`F23` in [two-stage architecture](../06_system_architecture/system_architecture.md)).
-- Validate quantized latency, peak mobile RAM, and battery impact on a physical Android phone in airplane mode using the same `campus_ood` and `synthetic_suite` fixtures before replacing the prototype parser on mobile.
+- `M2` (on-device offline OCR text boxes + compact `103.7 KB` `assets/models/receipt_hybrid_v2.onnx` + `calibration_v2.json`) bundles **directly into the FYP1 standalone Flutter mobile app** via `ONNX Runtime Mobile` inside a background Dart `Isolate` (`F18`, `F23` in [standalone Flutter architecture](../06_system_architecture/system_architecture.md)).
+- Validate quantized latency, peak mobile RAM, Python-to-Dart ONNX parity (`max_diff < 1e-4`), and battery impact on a physical Android phone in airplane mode using the same `campus_ood` and `synthetic_suite` fixtures. FYP2 can ship improved `.onnx` weights via a drop-in asset update without changing the `schema_version = 1` draft contract.
 
 [ML evaluation protocol](evaluation_metrics.md) · [OCR extraction](ocr_extraction.md) · [Preprocessing](preprocessing.md) · [Review and validation](receipt_validation.md)

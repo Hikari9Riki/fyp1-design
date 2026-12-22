@@ -10,21 +10,25 @@ Design a mobile-first app that helps a Malaysian university student answer two q
 | [Technical development plan](TECHNICAL_DEVELOPMENT_PLAN.md) | Architecture, scanner, data model, calculations, routes, team responsibilities and acceptance tests |
 | FYP1 progress report (`docs/current_progress/FYP 1.pdf`) | Scope in §§1.4–1.5, requirements in §3.3, system diagrams in §§3.4–3.5 and planned screens in §3.6 |
 
+## Design v5 direction · 22 December 2026
+
+Following supervisor review confirming that **FYP1 must be demonstrated as a mobile application rather than a website**, v5 redesigns the FYP1 deliverable as a **100% standalone offline Flutter mobile application** (Dart + Material 3 + on-device SQLite + background `Isolate` OCR & bundled fine-tuned ONNX model `assets/models/receipt_hybrid_v2.onnx`). No laptop server or internet connection is required during the demo. All v3 consumer UX rules, v4.1 smooth in-place Expenses filter strips, and v4 fine-tuning/evaluation gates carry directly onto the phone, and **FYP2 extends the same Flutter codebase** with zero rewrite. See the [standalone Flutter architecture](06_system_architecture/system_architecture.md).
+
 ## Design v4 direction · 21 December 2026
 
-With the v3 consumer UI approved, v4 adds a complete **Receipt AI Fine-Tuning Plan** grounded in [amohseni/receipt_VLM_information_extraction](https://huggingface.co/datasets/amohseni/receipt_VLM_information_extraction) (`870` train / `97` test Malaysian thermal receipts) and a formal **ML Evaluation Protocol** defining Accuracy, Precision, Recall, F1, Macro/Micro-F1, ANLS, CER, ECE, offline CPU latency, and memory promotion gates. See [fine-tuning plan](07_ai_pipeline/vlm_finetuning_plan.md) and [ML evaluation protocol](07_ai_pipeline/evaluation_metrics.md).
+With the v3 consumer UI approved, v4 adds a complete **Receipt AI Fine-Tuning Plan** grounded in [amohseni/receipt_VLM_information_extraction](https://huggingface.co/datasets/amohseni/receipt_VLM_information_extraction) (`870` train / `97` test Malaysian thermal receipts) and a formal **ML Evaluation Protocol** defining Accuracy, Precision, Recall, F1, Macro/Micro-F1, ANLS, CER, ECE, latency, and memory promotion gates. Training and batch evaluation run offline in Python (`ml/`), exporting quantized ONNX weights directly into Flutter `assets/models/`. See [fine-tuning plan](07_ai_pipeline/vlm_finetuning_plan.md) and [ML evaluation protocol](07_ai_pipeline/evaluation_metrics.md).
 
 ## Design v3 direction · 21 December 2026
 
-Following prototype testing, v3 removes developer jargon, CLI commands and verbose prose from student screens, adds a **Spending Donut Chart** and category icon badges to Home, upgrades mobile layout to a smooth **`100dvh` app shell** with snap-scrolling week/category pills and bottom sheets, and introduces subtle GPU-composited motion. See [Post-prototype visual and interaction review](02_research/post_prototype_ux_review.md) and the updated [v3 wireframes](05_user_experience/wireframes/README.md).
+Following testing of the early v2 build, v3 removes developer jargon, CLI commands and verbose prose from student screens, adds a **Spending Donut Chart** and category icon badges to Home, upgrades mobile layout to a smooth **app-shell viewport** with horizontal pill strips and bottom sheets, and introduces subtle GPU-composited Material 3 motion. v5 implements every one of those UX decisions natively in Flutter (`SafeArea`, `Scaffold`, persistent `ScrollController` strips, `CustomPainter` donut, and `showModalBottomSheet`). See [Post-prototype visual and interaction review](02_research/post_prototype_ux_review.md) and the updated [wireframes](05_user_experience/wireframes/README.md).
 
-## Confirmed design decisions · 20 December 2026
+## Confirmed design decisions · 22 December 2026
 
-**FYP1** demonstrates the five features in a responsive Flask web app running locally on a laptop. **The final product** is a standalone Flutter mobile app with on-device OCR and storage. Both use a mobile-first design. See the [two-stage architecture](06_system_architecture/system_architecture.md). Budget weeks run continuously through holidays. Students can verify genuine repeat purchases and edit saved expenses during an open semester. See the [phone flows](05_user_experience/wireframes/README.md) and [acceptance cases F19–F23](08_testing/test_cases.md).
+**FYP1** delivers all five features directly in an installable **standalone offline Flutter mobile app** (Android target device / emulator, adaptive to split-screen and tablet widths), passing all acceptance cases **`F1–F24`** including airplane-mode phone verification (`F18`, `F23`) and adaptive/lifecycle resilience (`F24`). **FYP2** extends the same Flutter codebase and SQLite database via versioned migrations. See the [standalone Flutter architecture](06_system_architecture/system_architecture.md). Budget weeks run continuously through holidays. Students can verify genuine repeat purchases and edit saved expenses during an open semester. See the [phone flows](05_user_experience/wireframes/README.md) and [acceptance cases F1–F24](08_testing/test_cases.md).
 
-## Current version
+## Historical reference baseline
 
-The RapidOCR v2 web prototype (`project_versions/p2_rapidocr 2/README.md`) can scan images, show extracted data and stage qualifying scans. The FYP1 design adds PDF input, explicit review and confirmation, manual entry, duplicate resolution, student funding and a semester budget. Use the five features on pages 13 and 21–22 of the report to decide what belongs in the first release.
+The earlier RapidOCR v2 Python prototype (`project_versions/p2_rapidocr 2/README.md`) and progress report (`docs/current_progress/FYP 1.pdf`) serve as historical research and offline desktop ML experimentation tooling (`ml/`). The FYP1 student-facing application itself is standalone Flutter/Dart, adding on-device camera/gallery/PDF input, explicit review and confirmation, manual entry, duplicate resolution, student funding and a 14-week semester budget. Use the five features on pages 13 and 21–22 of the report to decide what belongs in the first release.
 
 ## Design review
 
@@ -41,7 +45,7 @@ The layout and palette are proposals. Add your screenshots in [03_design_referen
 | 03 · Design references | [Image folders and collection guide](03_design_references/README.md) |
 | 04 · Design system | [Colours](04_design_system/colours.md) · [Type](04_design_system/typography.md) · [Spacing](04_design_system/spacing.md) · [Components](04_design_system/components.md) · [Motion](04_design_system/animation.md) |
 | 05 · User experience | [Navigation](05_user_experience/information_architecture.md) · [Journeys](05_user_experience/user_flows.md) · [Screen specifications](05_user_experience/screen_specifications.md) · [Wireframes](05_user_experience/wireframes/README.md) |
-| 06 · System architecture | [Flask prototype and Flutter app](06_system_architecture/system_architecture.md) · [Database](06_system_architecture/database_design.md) · [API](06_system_architecture/api_specification.md) · [Business rules](06_system_architecture/business_logic.md) |
+| 06 · System architecture | [Standalone Flutter architecture](06_system_architecture/system_architecture.md) · [Database](06_system_architecture/database_design.md) · [Service contracts](06_system_architecture/api_specification.md) · [Business rules](06_system_architecture/business_logic.md) |
 | 07 · AI pipeline | [Preprocessing](07_ai_pipeline/preprocessing.md) · [Extraction](07_ai_pipeline/ocr_extraction.md) · [Validation](07_ai_pipeline/receipt_validation.md) · [Fine-tuning](07_ai_pipeline/vlm_finetuning_plan.md) · [Evaluation](07_ai_pipeline/evaluation_metrics.md) |
-| 08 · Testing | [Test plan](08_testing/test_plan.md) · [18 cases](08_testing/test_cases.md) · [Acceptance criteria](08_testing/acceptance_criteria.md) |
+| 08 · Testing | [Test plan](08_testing/test_plan.md) · [24 cases](08_testing/test_cases.md) · [Acceptance criteria](08_testing/acceptance_criteria.md) |
 | 09 · Development standards | [Coding conventions](09_development_standards/coding_standards.md) · [Project structure](09_development_standards/project_structure.md) · [Roadmap](09_development_standards/development_roadmap.md) |

@@ -1,49 +1,47 @@
-# Local application architecture
+# Standalone Flutter mobile architecture
 
-## FYP1 Flask web prototype
+## FYP1 standalone offline mobile app
 
-The immediate deliverable is a working web demonstration of the five agreed features. On the demo laptop, the browser connects to Flask on loopback. Python handles image processing, validation and accounting. SQLite and receipt files stay on that laptop. Begin with the compact layout and expand it for side-by-side review.
+Following supervisor review, **FYP1 delivers all five agreed features directly in a 100% standalone offline Flutter & Dart mobile application** (target Android smartphone / emulator, adapting cleanly to foldable/split-screen and tablet widths). Flutter screens call local Dart application services. Image/PDF decoding, preprocessing, offline OCR, bundled fine-tuned ONNX inference, validation, and accounting all execute directly on the phone. `sqflite` SQLite and receipt originals stay in app-private storage. **No laptop server or internet connection is used at runtime.**
 
-Use a local JPG, PNG or PDF for the demo. A webcam is optional. When access is denied, keep file upload and manual entry available. Verify the installed prototype with the Internet disconnected.
+Use live phone camera capture, local gallery JPG/PNG import, or local PDF selection. When camera permission is denied, keep gallery, PDF picker, and manual entry available. Verify the installed APK in airplane mode with any laptop switched off (`F18`, `F23`).
 
-| Boundary | Input | Output and responsibility |
+| Layer | Input | Output and responsibility |
 | --- | --- | --- |
-| Jinja and local JavaScript | Student actions | Render forms, keep edits and display server validation results |
-| Flask routes | Multipart files, form fields or JSON | Validate requests, identify the active semester, dispatch services and return a result |
-| OCR service | Validated image or PDF | Generate page evidence, parsed draft, warnings and previews locally |
-| Expense service | Confirmed fields and optional document ID | Validate, check duplicate candidates and save one expense atomically |
-| Funding service | Expected payment or actual disbursement | Maintain pending and received amounts, including partial receipts |
-| Budget service | Selected semester and as-of date | Aggregate committed records by week and category |
-| Local storage | SQLite records and private receipt files | Preserve drafts and original evidence across restarts |
+| Flutter Material 3 UI | Student touch / keyboard / screen-reader actions | Render screens, Spending Donut (`CustomPainter`), persistent `ScrollController` pill strips, `InteractiveViewer` receipt zoom, bottom sheets and concise errors |
+| Feature Controllers | UI events & route parameters | Hold transient screen state (`ExpensesFilterState`, unsaved draft edits), preserve scroll offsets across filter taps |
+| Background `Isolate` Scanner | Validated local JPG/PNG/PDF path | Decode & rasterize (`pdfrx` / `pdfx`), preprocess, run offline OCR boxes + bundled `assets/models/receipt_hybrid_v2.onnx` (`M2`), return `schema_version = 1` draft JSON |
+| Expense Ledger Service | Confirmed integer-sen fields & optional receipt ID | Validate rules, check three-tier duplicate keys and commit/edit one expense atomically inside `db.transaction(...)` |
+| Funding Service | Expected aid or actual disbursement | Maintain pending and received amounts, including atomic partial-payment splits |
+| Budget Service | Selected semester & as-of date | Aggregate committed records separately per table by week and category |
+| On-device SQLite & Storage | `sqflite` records + app-private UUID files | Preserve drafts, confirmed expenses and original receipt evidence across backgrounding and restarts |
 
-## Changes to the prototype
+## Core reliability rules
 
-1. Route both existing upload handlers (`project_versions/p2_rapidocr 2/app.py`) through one draft service. Remove automatic staging from the integrated upload path. Keep sample previews separate from live records.
-2. Check the original file hash, run expensive processing outside a write transaction and handle concurrent uploads through the unique file hash. A concurrent request should reuse the existing draft or expense.
-3. Use the same confirmation service for scanned and manual purchases. Reload totals only after commit.
-4. Serve assets and OCR models locally. Test startup with the network disconnected, including a first scan in a fresh process. If an OCR dependency is missing, keep manual entry available.
+1. Every camera, gallery, or PDF scan flows through one draft pipeline and always starts as **`draft`**. No scan can affect spending until explicit student confirmation.
+2. Check the original file SHA-256 hash first, execute expensive image/PDF/OCR/ONNX processing inside a background `Isolate` **outside** SQLite write transactions, and deduplicate concurrent taps via unique `file_hash`, `request_id`, and `confirmed_identity`.
+3. Use the exact same validation and confirmation service for scanned and manual purchases. Refresh dashboard totals and Spending Donut slices only after SQLite commit.
+4. Bundle fonts, outline icons, offline OCR models, `assets/models/receipt_hybrid_v2.onnx` (`103.7 KB`), and `assets/models/calibration_v2.json` directly inside the app package. If model initialization fails, raise `OcrUnavailableException` and keep manual entry available.
 
-## Standalone Flutter application
+## Offline Python ML training → bundled mobile ONNX handoff
 
-The final app runs on the student's phone. Flutter screens call local Dart services. Receipt processing and data storage run on the same device. The student can log a meal, review an earlier expense and check the budget while the laptop is off and the phone is offline.
+Model training, dataset curation, calibration, and large-split batch evaluation run **offline in Python (`ml/`) on desktop / cloud GPU** — never on the phone and never required at runtime during the demo.
 
-| Responsibility | FYP1 implementation | Final app design |
+| Concern | Offline tooling (`ml/` — desktop/GPU) | Student-facing FYP1 app (`pocketledger_mobile/`) |
 | --- | --- | --- |
-| Interaction | Responsive Jinja templates and JavaScript | Flutter screens and reusable widgets for the same tasks |
-| Input | Local file upload, optional webcam and manual form | Phone camera, gallery, document picker and manual entry |
-| Extraction | OpenCV and RapidOCR with ONNX Runtime on the laptop | On-device receipt service. Validate the model, PDF rendering and runtime on target devices before selecting bindings. |
-| Business rules | Python services behind Flask routes | Local Dart services for the same validation, duplicate decisions and balance calculations |
-| Persistence | SQLite database and receipt directory on the laptop | Proposed on-device SQLite database and app-private files, including drafts and original evidence |
-| Verification | Flask test client and browser walkthrough | Dart rule tests, widget tests and physical-device offline tests |
+| Training & evaluation | `amohseni/receipt_VLM_information_extraction` + `campus_ood` benchmark scripts | Not shipped in APK; consumes exported weights only |
+| Model artifact | PyTorch / scikit-learn training + ONNX export + temperature calibration | Bundled `assets/models/receipt_hybrid_v2.onnx` + `calibration_v2.json` |
+| Inference runtime | Python `onnxruntime` CPU/DirectML verification | On-device `onnxruntime` / `flutter_onnxruntime` inside a background Dart `Isolate` |
+| Historical reference | `project_versions/p2_rapidocr 2` (early Python RapidOCR harness) | Superseded by native Flutter + Dart architecture |
 
-### Implementation handoff
+## FYP2 continuity — zero rewrite
 
-1. Preserve sample inputs, reviewed receipt JSON, integer-sen amounts, dates, duplicate cases and expected balances. Reuse these as test fixtures. Keep student records on their original device.
-2. Rebuild the screens in Flutter. Map Flask operations to local service calls. For example, confirming a draft calls a local expense service that validates the corrected fields and updates the device database atomically.
-3. Verify one shared case in both builds. Start with RM950.00, save RM28.50, re-import the file and correct the original amount to RM26.50. Expect RM921.50 after the first save, RM921.50 after the repeat and RM923.50 after the correction, with one expense throughout.
-4. Compare OCR and accounting separately. Feed both implementations the same corrected values to check ledger parity. Use labelled images to measure recognition quality, latency and memory on each device.
-5. Run the [standalone test](../08_testing/test_cases.md#flutter-device-verification) after installation with no network connection and no running Flask process.
+Because FYP1 already runs on standalone Flutter, Dart, and `sqflite`, **FYP2 extends the exact same codebase and SQLite database** via versioned schema migrations (`002_*.sql`, etc.) to add Academic Commitments, Receipt-to-Budget QR/Bank Automation, Essential Reserves, Safe-to-Spend & Financial Runway, Weekly Check-in & Smart Alerts, plus optional SQLCipher encryption and biometric unlock.
 
-The selected framework is Flutter. Target operating systems, mobile OCR bindings and device performance thresholds remain implementation choices.
+### Shared verification invariants
 
-[Architecture diagram and proposed layout](../TECHNICAL_DEVELOPMENT_PLAN.md#3-application-architecture) · [Database boundaries](database_design.md) · [Request contracts](api_specification.md)
+1. Preserve synthetic fixtures, reviewed receipt JSON, integer-sen amounts, dates, duplicate cases, and expected balances across desktop ML parity checks and on-device mobile tests.
+2. Verify the core connected flow on the physical phone: start at `RM950.00`, save `RM28.50`, re-import the exact file, and edit the amount to `RM26.50` — expect `RM921.50` → `RM921.50` → `RM923.50`, with **one** expense throughout.
+3. Run the [airplane-mode device verification](../08_testing/test_cases.md#flutter-device-verification) (`F18`, `F23`, `F24`) after installing the release APK with Wi-Fi and mobile data off and no laptop running.
+
+[Architecture diagram and proposed layout](../TECHNICAL_DEVELOPMENT_PLAN.md#3-application-architecture) · [Database boundaries](database_design.md) · [Local service contracts](api_specification.md)

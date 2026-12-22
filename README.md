@@ -2,7 +2,7 @@
 
 ## Phase 1 · FYP1 system design
 
-PocketLedger AI helps Malaysian university students track irregular funding and spending across a 14-week semester. FYP1 demonstrates all five features in a local Flask web prototype. The final product is a standalone Flutter mobile app with on-device OCR and storage. Both stages use a mobile-first consumer design with concise student language, a Home spending donut chart, smooth `100dvh` app-shell scrolling and M3 motion. See the [two-stage architecture](docs/fyp1_design/06_system_architecture/system_architecture.md) and the [v3 visual UX review](docs/fyp1_design/02_research/post_prototype_ux_review.md).
+PocketLedger AI helps Malaysian university students track irregular funding and spending across a 14-week semester. Following supervisor review, **FYP1 delivers all five core features in a 100% standalone offline Flutter mobile application** with on-device SQLite storage, local image/PDF receipt OCR, and the bundled fine-tuned ONNX receipt model — requiring no laptop server or internet connection after installation. FYP2 extends the exact same Flutter codebase and SQLite database. The interface uses a mobile-first consumer design with concise student language, a Home spending donut chart, native `SafeArea` scrolling, smooth in-place filter strips, and Material 3 motion. See the [standalone Flutter architecture](docs/fyp1_design/06_system_architecture/system_architecture.md) and the [v3 visual UX review](docs/fyp1_design/02_research/post_prototype_ux_review.md).
 
 [Open the design index](docs/fyp1_design/README.md) · [View the five-feature brief](docs/fyp1_design/5%20features%20for%20fyp1.jpg)
 

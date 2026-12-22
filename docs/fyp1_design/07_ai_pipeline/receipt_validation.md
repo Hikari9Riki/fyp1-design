@@ -4,7 +4,7 @@
 
 Sum net line totals. Apply document-level discounts once with a negative sign, then applicable service charges, exclusive tax and signed rounding. Compare with the printed total. Check subtotal separately and compare cash tendered minus change when cash payment is clear.
 
-A misread total, missing field or disagreeing subtotal produces a field-level warning. A missing optional registration number can remain blank. Require a merchant or description, valid term date, category and positive total. Where details are incomplete, let the student explicitly confirm a total-only entry. Recalculate on the server after edits.
+A misread total, missing field or disagreeing subtotal produces a field-level warning. A missing optional registration number can remain blank. Require a merchant or description, valid term date, category and positive total. Where details are incomplete, let the student explicitly confirm a total-only entry. Recalculate in the Dart domain service before saving edits to SQLite.
 
 ### Duplicate decisions
 

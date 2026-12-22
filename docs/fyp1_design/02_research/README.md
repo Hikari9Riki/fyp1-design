@@ -1,8 +1,8 @@
 # Research for FYP1 design decisions
 
-[Post-prototype visual and interaction review](post_prototype_ux_review.md) captures v3 fixes from testing the v2 build (consumer language, spending donut dashboard, responsive `100dvh` scrolling and motion).
+[Post-prototype visual and interaction review](post_prototype_ux_review.md) captures historical v3 UX findings from testing the early v2 build (consumer language, spending donut dashboard, smooth app-shell scrolling and motion) now implemented natively in the v5 standalone Flutter mobile app.
 
-[Receipt AI fine-tuning plan](../07_ai_pipeline/vlm_finetuning_plan.md) and [ML evaluation protocol](../07_ai_pipeline/evaluation_metrics.md) define the v4 training strategy on `amohseni/receipt_VLM_information_extraction` (`870` train / `97` test Malaysian thermal receipts) and formal Accuracy, Precision, Recall, F1, ANLS, CER, and ECE benchmarks.
+[Receipt AI fine-tuning plan](../07_ai_pipeline/vlm_finetuning_plan.md) and [ML evaluation protocol](../07_ai_pipeline/evaluation_metrics.md) define the v4 training strategy (executed offline in Python `ml/` to export bundled ONNX weights for on-device Flutter inference) on `amohseni/receipt_VLM_information_extraction` (`870` train / `97` test Malaysian thermal receipts) and formal Accuracy, Precision, Recall, F1, ANLS, CER, and ECE benchmarks.
 
 [Student routines, device choices and motivation](student_device_and_motivation.md) reviews the five-feature MVP, explains the 14-week calendar decision and proposes the next usability tests.
 

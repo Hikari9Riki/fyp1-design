@@ -10,12 +10,12 @@ The first prototype should answer three questions quickly. **What balance have I
 
 | Decision for the team | Recommended FYP1 default | What changes if the answer differs |
 | --- | --- | --- |
-| Which platform serves each stage? | Confirmed · Demonstrate the five features with a local Flask web prototype for FYP1. Build the final standalone app in Flutter. | Test the web prototype on a laptop and the independent mobile app on a physical phone. |
+| Which platform serves each stage? | Confirmed (v5, 22 Dec 2026) · Deliver **both FYP1 and FYP2** as a **100% standalone offline Flutter mobile application** (following supervisor guidance that FYP1 must be a mobile app, not a website). | Test the installed Flutter app directly on a physical Android smartphone in airplane mode (`F18`, `F23`) and adaptive split-screen/tablet widths (`F24`). |
 | Does “14 weeks” mean 14 budget weeks or 14 IIUM teaching weeks? | Confirmed · 14 consecutive budget weeks with dates, including holidays and breaks. | The teaching calendar is contextual. The plan starts on the selected date. |
 | What happens when two purchases have matching details? | Confirmed · Block identical files and retries. Allow a verified distinct purchase with a different time or reference and a reason. | Keep unresolved matches out of the totals. |
 | Can students correct a saved expense? | Confirmed · Edit in an open semester, check for duplicates again and show the balance change. | Update the existing record once. Closed terms are read-only. |
 
-The team selected Flask for the FYP1 functional demonstration and Flutter for the standalone mobile product. Use the same business rules and mobile-first interaction design in both stages.
+Following supervisor review, Flutter and Dart serve as the single mobile platform for both FYP1 and FYP2, sharing the same SQLite database and integer-sen business rules with no platform rewrite.
 
 ## What the current design misses
 
@@ -24,7 +24,7 @@ The [current sketches](../05_user_experience/wireframes/README.md) already show 
 | Priority | Gap in the current flow | Next design change | How to tell it works |
 | --- | --- | --- | --- |
 | First | “Available now” may imply a verified bank balance or daily allowance. Purchases can be missing. | Show **Recorded balance**, a link to the calculation, the latest recorded purchase date and pending aid separately. | A student identifies RM950 and can explain why it may differ from their bank or wallet. |
-| First | Camera permission may be denied. | Test file upload and manual entry in Flask. Repeat with the gallery and manual entry in Flutter. | The student can finish a purchase without camera permission. |
+| First | Camera permission may be denied. | Test gallery import, PDF picker and manual entry on the physical phone in Flutter when camera permission is denied. | The student can finish a purchase without camera permission. |
 | First | There is no first-run sketch for a student who has money already or is waiting for aid. | Let them confirm the term window, enter an opening amount once, choose editable categories and begin logging. | A student can start with RM0, a pending payment or pre-existing cash without duplicating funds. |
 | First | The confirmation design ends at a successful save. | Prototype a wrong amount spotted immediately afterwards and a genuine repeat meal. | A mistake can be resolved or clearly explained without silently changing totals. |
 | Next | The dashboard mixes a week heading with semester-wide amounts. | Label each block **This week** or **Whole plan**. Show the selected dates beside weekly values. | A student finds this week's Food spending without quoting the term total. |
@@ -63,31 +63,29 @@ If the team needs exact teaching-week reporting, keep elapsed spending dates and
 
 ### What works on which device
 
-The original Flask reference design binds to the laptop's loopback address. Opening localhost on a phone addresses the phone itself. The earlier scanner in `project_versions/p2_rapidocr 2/app.py` listens on all interfaces, which is a different configuration from the proposed local-only build. A live camera also requires a supported browser, permission and a secure context. Ordinary HTTP on a laptop's LAN address can fail that check. [Flask quickstart](https://flask.palletsprojects.com/en/stable/quickstart/#externally-visible-server) · [MDN camera access](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) · [File capture behaviour](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/capture)
+The original FYP1 progress report proposed a laptop-local Flask web app binding to loopback (`project_versions/p2_rapidocr 2/app.py` listened on all interfaces during early experiments, where LAN HTTP also breaks browser camera APIs). Following supervisor consultation confirming FYP1 must be demonstrated as a mobile app, the team consolidated onto a **100% standalone offline Flutter mobile application** so students capture, extract, review and store records directly on the phone with zero laptop dependency.
 
 | Option | Student experience | Decision |
 | --- | --- | --- |
-| Laptop-local Flask | Upload local documents, review amounts, enter expenses and track funding and budgets. | Selected for FYP1. Measure the functional web prototype on the demo laptop. |
-| Phone browser connected to laptop | Requires a reachable laptop and handling interruptions between devices. | Considered during research. Both selected stages work independently on their respective device. |
-| Standalone Flutter | Capture, extract, review and save on the phone, including offline use. | Selected for the final product. Validate on-device OCR and persistence with the laptop off. |
-
-A narrow browser test answers a layout question. A disconnected phone test answers a deployment question. Record the results separately.
+| Laptop-local Flask (historical report baseline) | Upload local documents in a desktop browser on the demo laptop. | Superseded for FYP1 after supervisor review; retained only as historical reference and offline Python ML tooling (`ml/`). |
+| Phone browser connected to laptop | Requires a reachable laptop, local Wi-Fi and HTTPS workarounds for live camera. | Rejected — brittle for live demos and real campus usage. |
+| Standalone Flutter mobile | Camera, gallery, PDF picker, offline OCR/ONNX extraction, SQLite ledger and budget directly on the phone in airplane mode. | **Selected for FYP1 and FYP2.** Validate on-device performance and persistence with the laptop off. |
 
 ### Adaptive screen plan
 
-Use available space to select the layout. The widths below are prototype checks. Preserve the selected purchase, edits, document page and focus as the window changes. [Android adaptive layouts](https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts)
+Use available screen width (`dp`) to select the layout. Preserve the selected purchase, edits, document page, filter scroll offset and focus as the window rotates or resizes. [Android adaptive layouts](https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts)
 
 | Context | Primary layout | Test under pressure |
 | --- | --- | --- |
-| 320–390 CSS px | One column. Four named destinations along the bottom. Put **Add expense** above the navigation with visible scan and manual choices. | Can users type a decimal amount, read the error and reach Save with the keyboard open? |
-| 600–899 CSS px or split window | Keep the active form visible. Use an expandable original or a short preview above the selected field. | Rotate or resize mid-edit. Restore the same field, image page and draft. |
-| 900–1440 CSS px | Use two review panes when both have room. Put receipt evidence beside editable fields and show the weekly chart above a category table. | Test a 1366 × 768 laptop, keyboard-only correction, enlarged text and a long supermarket receipt. |
+| Phone portrait (`320–599 dp`) | One column. Material 3 `NavigationBar` (4 destinations + central `+` bottom sheet with scan/PDF/manual). | Can users type a decimal amount, read the error and reach Save with the soft keyboard open? |
+| Foldable / split window (`600–839 dp`) | Two-column bento Home (`Balance` + `Spending Donut`). Keep the active form visible with expandable receipt preview. | Rotate or enter split-screen mid-edit. Restore the same field, image page and draft. |
+| Expanded tablet (`>= 840 dp`) | Persistent `NavigationRail`, bento dashboard, 14-week chart above category cards, and two-pane receipt review (`Original` beside editable form). | Test landscape tablet, keyboard navigation, `200%` text scaling and a long supermarket receipt. |
 
-On compact screens, use a week selector and labelled bars for the selected week. Offer all 14 weeks as a vertical list with dates and RM values. On a laptop, show a common scale and a keyboard-accessible table. Label future periods **Upcoming**. Mark a partial current week with its as-of date. Preserve overages in text even if the bar reaches its full width. [UK Government Analysis Function chart guidance](https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/)
+On compact phones, use a horizontal `ListView` week pill strip (preserving `ScrollController` offset) and labelled category bars for the selected week. Offer all 14 weeks cleanly without cramped columns. On expanded tablets, show a common scale and full category grid. Label future periods **Upcoming**. Mark a partial current week with its as-of date. Preserve overages in text even if the bar reaches its full width. [UK Government Analysis Function chart guidance](https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/)
 
-### Accessibility checks for the first prototype
+### Accessibility checks for the mobile app
 
-- Reflow ordinary content at 320 CSS px. Let receipt images zoom independently. Use the existing 44 × 44 CSS px touch goal. WCAG's AA minimum is 24 × 24 CSS px with defined exceptions. [Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) · [Target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
+- Reflow ordinary content cleanly down to `320 dp` width. Let receipt images zoom independently via `InteractiveViewer`. Target Material 3 **`48 × 48 dp`** touch targets (`44 dp` compact minimum). [Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) · [Target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
 - Keep focus visible above the bottom bar and browser keyboard. Announce scan completion, errors and changed totals through programmatic status text. Pair icons with words. [Focus visibility](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) · [Status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)
 - Use a final review of consequential changes such as rollover. Preserve other answers when editing a field. Validate in context and let students correct the amount. [W3C error prevention](https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html) · [GOV.UK check answers pattern](https://design-system.service.gov.uk/patterns/check-answers/)
 - Try English and Bahasa Melayu labels with students, including longer terms such as **Belum diterima** and **Sudah diterima**. Ask participants to paraphrase each. A full bilingual release remains a scope decision.
@@ -167,7 +165,7 @@ Use **Needs a value** for a required missing field, **Check this amount** for co
 
 ### Three implementation details that change trust
 
-1. **Draft versus saved.** Both existing Flask upload paths can call staging ingestion. The integrated version should create a draft, show its status and wait for confirmation. Test a browser refresh, a second tab and a retry after an interrupted save.
+1. **Draft versus saved.** The historical `p2_rapidocr 2` upload handlers wrote directly to staging. The FYP1 Flutter app must always create a `draft`, show its badge, and wait for explicit student confirmation. Test app backgrounding, force-close recovery, and rapid double-taps on Save.
 2. **A genuine repeat meal.** Imagine two RM7.50 meals at the same stall on one date with no receipt number. The current fingerprint sees the same details. Show the matched record and retain the proposed entry. Use the approved exception with a confirmed purchase time or reference, plus a reason. If evidence is unavailable, keep it unresolved under the strict rule and count this as a usability failure to discuss.
 3. **Fixing a mistake after saving.** Edit the original transaction in an open term. Preview the old and new totals, recompute its duplicate identity while excluding itself, keep the original scan evidence and commit once. In the RM950 example, a RM28.50 purchase gives RM921.50. Correcting that same purchase to RM26.50 gives RM923.50. Test that the list still contains one purchase.
 
@@ -179,7 +177,7 @@ Recruit 6–8 IIUM students for a small formative round, seeking varied funding 
 
 1. Ask where the student most recently received proof of payment, when they recorded the expense and what device was nearby. Let them describe a real routine without sharing private records.
 2. Compare the [v1 sketch](../05_user_experience/wireframes/README.md) with the proposed Home. Alternate ordering across participants and use comparable but different amounts. Ask “What does each figure mean?” and “What would change if the PTPTN payment arrives?” Avoid asking how much is safe to spend.
-3. In the FYP1 session, give the participant a receipt file on the demo laptop. Observe file selection, corrections and manual fallback. In the Flutter session, repeat on a physical phone with camera denial, gallery import and app switching. Time OCR and corrections separately.
+3. In the FYP1 session, hand the participant a physical Android phone running the standalone Flutter app in airplane mode. Observe camera capture, camera denial fallback (gallery/PDF/manual), draft corrections and app switching. Time on-device OCR and user corrections separately.
 4. Ask for a RM7.50 manual lunch, then a second genuine meal at the same price. Follow with an accidental duplicate. Check both false blocks and duplicate debits.
 5. Ask the participant to return after a simulated five-day absence, finish a draft, find one week's spending and enter a purchase dated during the break. Observe whether they know which week changed.
 6. Ask how the shortfall wording felt, what seemed misleading, what they would want hidden in public and which task they would realistically repeat.
